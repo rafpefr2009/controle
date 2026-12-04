@@ -231,17 +231,34 @@ require_once __DIR__ . '/includes/header.php';
                 <section class="card acesso-cartao" aria-labelledby="titulo-acesso-cliente">
                     <div class="card-body">
                         <h3 id="titulo-acesso-cliente">Sou cliente</h3>
-                        <p class="acesso-perfil-descricao">Veja os horários livres e faça seu agendamento manual.</p>
+                        <p class="acesso-perfil-descricao">Veja seus agendamentos e marque novos horários.</p>
 
-                        <p>
-                            Clientes não entram no painel da equipe. Entre na sua área para ver
-                            seus agendamentos, consulte os horários sem cadastro ou crie um
-                            cadastro para agendar.
-                        </p>
+                        <form id="form-login-cliente" name="form-login-cliente" method="post" action="login_cliente.php" data-validar>
+                            <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+                            <div class="form-campo">
+                                <label class="label-text" for="campo-usuario-cliente">Usuário</label>
+                                <input class="input" id="campo-usuario-cliente" name="usuario" type="text"
+                                       autocomplete="username" required minlength="3" pattern="[A-Za-z0-9.]+"
+                                       data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
+                                       data-mensagem-padrao="Use apenas letras, números ou ponto."
+                                       placeholder="Ex.: maria.silva" aria-describedby="ajuda-usuario-cliente">
+                                <p class="campo-ajuda" id="ajuda-usuario-cliente">Use o usuário criado no cadastro.</p>
+                            </div>
+                            <div class="form-campo">
+                                <label class="label-text" for="campo-senha-cliente">Senha</label>
+                                <input class="input" id="campo-senha-cliente" name="senha" type="password"
+                                       autocomplete="current-password" required minlength="8"
+                                       data-mensagem-curta="A senha deve ter ao menos 8 caracteres."
+                                       placeholder="••••••••" aria-describedby="ajuda-senha-cliente">
+                                <p class="campo-ajuda" id="ajuda-senha-cliente">Digite a senha escolhida no cadastro.</p>
+                            </div>
+                            <div class="form-rodape">
+                                <button class="btn btn-primario acesso-botao" type="submit">Entrar</button>
+                            </div>
+                        </form>
                         <div class="acesso-cliente-acoes">
-                            <a class="btn btn-primario acesso-botao" href="login_cliente.php">Entrar</a>
-                            <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?visitante=1">Ver agenda sem cadastro</a>
                             <a class="btn btn-secundario btn-pequeno" href="cadastro_cliente.php">Criar cadastro</a>
+                            <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?visitante=1">Ver agenda sem cadastro</a>
                         </div>
                         <p class="acesso-atalho">A agenda do cliente é pública para consulta.</p>
                     </div>
