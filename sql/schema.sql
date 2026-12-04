@@ -1,6 +1,12 @@
 -- Estrutura do banco local do AgendaSalão.
 -- ATENÇÃO: recria as tabelas e apaga os dados existentes. Uso apenas local.
 
+CREATE DATABASE IF NOT EXISTS controle
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE controle;
+
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -14,12 +20,12 @@ SET FOREIGN_KEY_CHECKS = 1;
 CREATE TABLE usuarios (
     id INT NOT NULL AUTO_INCREMENT,
     nome VARCHAR(120) NOT NULL,
-    usuario VARCHAR(60) NOT NULL,
+    email VARCHAR(160) NOT NULL,
     senha_hash VARCHAR(255) NOT NULL,
     ativo TINYINT(1) NOT NULL DEFAULT 1,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    UNIQUE KEY uk_usuarios_usuario (usuario)
+    UNIQUE KEY uk_usuarios_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE profissionais (

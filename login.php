@@ -9,24 +9,26 @@ if (usuario_logado() !== null) {
 }
 
 $erro = '';
-$usuario_digitado = '';
+$email_digitado = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     validar_csrf();
 
-    $usuario_digitado = isset($_POST['usuario']) ? trim((string) $_POST['usuario']) : '';
+    $email_digitado = isset($_POST['email']) ? trim((string) $_POST['email']) : '';
     $senha = isset($_POST['senha']) ? (string) $_POST['senha'] : '';
 
-    if ($usuario_digitado === '' || $senha === '') {
-        $erro = 'Informe usuário e senha.';
-    } elseif (entrar($usuario_digitado, $senha)) {
+    if ($email_digitado === '' || $senha === '') {
+        $erro = 'Informe e-mail e senha.';
+    } elseif (!filter_var($email_digitado, FILTER_VALIDATE_EMAIL)) {
+        $erro = 'Informe um e-mail válido.';
+    } elseif (entrar($email_digitado, $senha)) {
         redirecionar('agenda.php');
     } else {
-        $erro = 'Usuário ou senha inválidos.';
+        $erro = 'E-mail ou senha inválidos.';
     }
 }
 
-$valor_usuario = $usuario_digitado !== '' ? $usuario_digitado : 'recepcao';
+$valor_email = $email_digitado !== '' ? $email_digitado : 'admin@controle.com.br';
 
 $titulo_pagina = 'Entrar — AgendaSalão';
 $menu_tipo = 'publico';
@@ -47,18 +49,18 @@ require_once __DIR__ . '/includes/header.php';
                 <form method="post" action="login.php">
                     <?php echo csrf_campo(); ?>
                     <div class="form-campo">
-                        <label class="label-text" for="campo-usuario">Usuário</label>
-                        <input class="input" id="campo-usuario" name="usuario" type="text"
-                               value="<?php echo e($valor_usuario); ?>" autocomplete="username" autofocus required
-                               placeholder="Ex.: recepcao" aria-describedby="ajuda-usuario">
-                        <p class="campo-ajuda" id="ajuda-usuario">Use o usuário fornecido pelo salão.</p>
+                        <label class="label-text" for="campo-email">E-mail</label>
+                        <input class="input" id="campo-email" name="email" type="email"
+                               value="<?php echo e($valor_email); ?>" autocomplete="username" autofocus required
+                               placeholder="nome@exemplo.com" aria-describedby="ajuda-email">
+                        <p class="campo-ajuda" id="ajuda-email">Use o e-mail cadastrado no sistema.</p>
                     </div>
                     <div class="form-campo">
                         <label class="label-text" for="campo-senha">Senha</label>
                         <input class="input" id="campo-senha" name="senha" type="password"
                                autocomplete="current-password" required
                                placeholder="••••••••" aria-describedby="ajuda-senha">
-                        <p class="campo-ajuda" id="ajuda-senha">Digite a senha cadastrada para esta usuária.</p>
+                        <p class="campo-ajuda" id="ajuda-senha">Digite a senha cadastrada para este e-mail.</p>
                     </div>
                     <div class="form-rodape">
                         <button class="btn btn-primario acesso-botao" type="submit">Entrar</button>
@@ -67,7 +69,7 @@ require_once __DIR__ . '/includes/header.php';
 
                 <p class="acesso-atalho">Dica: pressione <kbd>Enter</kbd> para entrar.</p>
                 <p class="acesso-nota">
-                    Demonstração: recepcao / senha123.
+                    Demonstração: admin@controle.com.br / Contr013.
                     <a href="index.php#acesso">Voltar ao acesso</a>
                 </p>
             </div>

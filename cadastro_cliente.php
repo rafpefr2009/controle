@@ -1,9 +1,9 @@
 <?php
 require_once __DIR__ . '/includes/funcoes.php';
 
-// Protótipo: o envio do formulário apenas navega para a agenda do cliente.
+// Protótipo: o envio do formulário apenas confirma o cadastro na própria página.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    redirecionar('agenda_cliente.php');
+    redirecionar('cadastro_cliente.php?estado=sucesso');
 }
 
 $titulo_pagina = 'Criar cadastro — AgendaSalão';
@@ -34,8 +34,8 @@ require_once __DIR__ . '/includes/header.php';
         <?php else: ?>
             <div class="mensagem-aviso" role="note">
                 <p>
-                    <strong>Protótipo:</strong> ao enviar, você vai para a agenda do cliente.
-                    Para ver o estado de validação, abra
+                    <strong>Protótipo:</strong> ao enviar, o cadastro é confirmado nesta página.
+                    Para ver o estado de validação de erro, abra
                     <code>cadastro_cliente.php?estado=erro</code>.
                 </p>
             </div>

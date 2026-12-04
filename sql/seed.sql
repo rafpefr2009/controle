@@ -1,5 +1,7 @@
 -- Dados iniciais para desenvolvimento local.
--- Senha provisória das duas recepcionistas: senha123 (não usar em produção).
+-- Usuário padrão: admin@controle.com.br / Contr013 (senha provisória, não usar em produção).
+
+USE controle;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -16,9 +18,8 @@ ALTER TABLE usuarios AUTO_INCREMENT = 1;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
-INSERT INTO usuarios (nome, usuario, senha_hash, ativo) VALUES
-('Recepção', 'recepcao', '$2y$10$hf7CHgM3QHIEAns5pd5P5eeWx9fVVJB/mptrSebEPDtuRZ6r/3nnC', 1),
-('Recepção 2', 'recepcao2', '$2y$10$OFnJH00bSAuW4Te3TJPgdeNl2T/j1vg52k7L3/WmOvtv8dau6Wfe2', 1);
+INSERT INTO usuarios (nome, email, senha_hash, ativo) VALUES
+('Administrador', 'admin@controle.com.br', '$2y$10$tQJiGX2yUUdlJXHklXPFCuA98vCVXoSuwVtb9cbfmAUs0BGwI1ML.', 1);
 
 INSERT INTO profissionais (nome, ativo) VALUES
 ('Ana', 1),

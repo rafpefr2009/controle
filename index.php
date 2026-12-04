@@ -8,12 +8,6 @@ if (usuario_logado() !== null) {
     redirecionar('agenda.php');
 }
 
-// O acesso do cliente ainda é simulado; o da recepção passa pelo login autenticado.
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $perfil = isset($_POST['perfil']) ? (string) $_POST['perfil'] : '';
-    redirecionar($perfil === 'cliente' ? 'agenda_cliente.php' : 'login.php');
-}
-
 $titulo_pagina = 'AgendaSalão — agenda de atendimentos do salão';
 $menu_tipo = 'publico';
 $menu_ativo = 'inicio';
@@ -38,7 +32,6 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
                 <ul class="hero-metricas">
                     <li><strong>3</strong> profissionais</li>
-                    <li><strong>6</strong> atendimentos hoje</li>
                     <li><strong>07:00–20:00</strong> de expediente · almoço 12:00–14:00</li>
                 </ul>
             </div>
@@ -192,8 +185,8 @@ require_once __DIR__ . '/includes/header.php';
             <div class="acesso-cabecalho">
                 <h2>Entre para abrir a agenda ou agendar</h2>
                 <p>
-                    Escolha seu perfil. Clientes precisam ter cadastro no site para agendar;
-                    sem login você só consegue consultar os horários disponíveis.
+                    A equipe do salão entra com e-mail e senha. Clientes podem consultar
+                    os horários disponíveis sem cadastro ou criar um cadastro para agendar.
                 </p>
             </div>
 
@@ -208,14 +201,11 @@ require_once __DIR__ . '/includes/header.php';
                             <input type="hidden" name="perfil" value="recepcionista">
                             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                             <div class="form-campo">
-                                <label class="label-text" for="campo-usuario-recepcao">Usuário</label>
-                                <input class="input" id="campo-usuario-recepcao" name="usuario" type="text"
-                                       value="recepcao" autocomplete="username" required
-                                       minlength="3" pattern="[A-Za-z0-9._-]+"
-                                       data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
-                                       data-mensagem-padrao="Use apenas letras, números, ponto, hífen ou sublinhado."
-                                       placeholder="Ex.: recepcao" aria-describedby="ajuda-usuario-recepcao">
-                                <p class="campo-ajuda" id="ajuda-usuario-recepcao">Usuário de demonstração: recepcao</p>
+                                <label class="label-text" for="campo-email-recepcao">E-mail</label>
+                                <input class="input" id="campo-email-recepcao" name="email" type="email"
+                                       value="admin@controle.com.br" autocomplete="username" required
+                                       placeholder="nome@exemplo.com" aria-describedby="ajuda-email-recepcao">
+                                <p class="campo-ajuda" id="ajuda-email-recepcao">E-mail de demonstração: admin@controle.com.br</p>
                             </div>
                             <div class="form-campo">
                                 <label class="label-text" for="campo-senha-recepcao">Senha</label>
@@ -223,13 +213,13 @@ require_once __DIR__ . '/includes/header.php';
                                        autocomplete="current-password" required minlength="6"
                                        data-mensagem-curta="A senha deve ter ao menos 6 caracteres."
                                        placeholder="••••••••" aria-describedby="ajuda-senha-recepcao">
-                                <p class="campo-ajuda" id="ajuda-senha-recepcao">Senha de demonstração: senha123</p>
+                                <p class="campo-ajuda" id="ajuda-senha-recepcao">Senha de demonstração: Contr013</p>
                             </div>
                             <div class="form-rodape">
                                 <button class="btn btn-primario acesso-botao" type="submit">Entrar na agenda</button>
                             </div>
                         </form>
-                        <p class="acesso-atalho">Último acesso: 17/11/2026, 08:42 — recepcao</p>
+                        <p class="acesso-atalho">Acesso restrito à equipe do salão.</p>
                     </div>
                 </section>
 
@@ -238,37 +228,15 @@ require_once __DIR__ . '/includes/header.php';
                         <h3 id="titulo-acesso-cliente">Sou cliente</h3>
                         <p class="acesso-perfil-descricao">Veja os horários livres e faça seu agendamento manual.</p>
 
-                        <!-- Protótipo: o envio apenas navega para a agenda do cliente. -->
-                        <form id="form-login-cliente" name="form-login-cliente" method="post" action="index.php" data-validar>
-                            <input type="hidden" name="perfil" value="cliente">
-                            <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
-                            <div class="form-campo">
-                                <label class="label-text" for="campo-usuario-cliente">Usuário</label>
-                                <input class="input" id="campo-usuario-cliente" name="usuario" type="text"
-                                       value="maria.silva" autocomplete="username" required
-                                       minlength="3" pattern="[A-Za-z0-9._-]+"
-                                       data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
-                                       data-mensagem-padrao="Use apenas letras, números, ponto, hífen ou sublinhado."
-                                       placeholder="Ex.: maria.silva" aria-describedby="ajuda-usuario-cliente">
-                                <p class="campo-ajuda" id="ajuda-usuario-cliente">Usuário de demonstração: maria.silva</p>
-                            </div>
-                            <div class="form-campo">
-                                <label class="label-text" for="campo-senha-cliente">Senha</label>
-                                <input class="input" id="campo-senha-cliente" name="senha" type="password"
-                                       autocomplete="current-password" required minlength="6"
-                                       data-mensagem-curta="A senha deve ter ao menos 6 caracteres."
-                                       placeholder="••••••••" aria-describedby="ajuda-senha-cliente">
-                                <p class="campo-ajuda" id="ajuda-senha-cliente">Senha de demonstração: cliente123</p>
-                            </div>
-                            <div class="form-rodape">
-                                <button class="btn btn-primario acesso-botao" type="submit">Entrar como cliente</button>
-                            </div>
-                        </form>
+                        <p>
+                            Clientes não entram no painel da equipe. Você pode consultar os
+                            horários disponíveis sem cadastro ou criar um cadastro para agendar.
+                        </p>
                         <div class="acesso-cliente-acoes">
+                            <a class="btn btn-primario acesso-botao" href="agenda_cliente.php?visitante=1">Ver horários sem entrar</a>
                             <a class="btn btn-secundario btn-pequeno" href="cadastro_cliente.php">Criar cadastro</a>
-                            <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?visitante=1">Ver horários sem entrar</a>
                         </div>
-                        <p class="acesso-atalho">Dica: pressione <kbd>Enter</kbd> para entrar.</p>
+                        <p class="acesso-atalho">A agenda do cliente é pública para consulta.</p>
                     </div>
                 </section>
             </div>

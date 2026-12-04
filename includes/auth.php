@@ -36,7 +36,7 @@ function usuario_logado()
     return array(
         'id' => (int) $_SESSION['usuario_id'],
         'nome' => isset($_SESSION['usuario_nome']) ? (string) $_SESSION['usuario_nome'] : '',
-        'usuario' => isset($_SESSION['usuario_login']) ? (string) $_SESSION['usuario_login'] : '',
+        'email' => isset($_SESSION['usuario_email']) ? (string) $_SESSION['usuario_email'] : '',
     );
 }
 
@@ -54,13 +54,13 @@ function exigir_login()
     }
 }
 
-// Valida usuário e senha no banco. Retorna true quando a sessão é criada.
-function entrar($usuario, $senha)
+// Valida e-mail e senha no banco. Retorna true quando a sessão é criada.
+function entrar($email, $senha)
 {
-    $usuario = trim((string) $usuario);
+    $email = trim((string) $email);
     $senha = (string) $senha;
 
-    if ($usuario === '' || $senha === '') {
+    if ($email === '' || $senha === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return false;
     }
 
@@ -73,9 +73,9 @@ function entrar($usuario, $senha)
 
     try {
         $consulta = $pdo->prepare(
-            'SELECT id, nome, usuario, senha_hash, ativo FROM usuarios WHERE usuario = :usuario LIMIT 1'
+            'SELECT id, nome, email, senha_hash, ativo FROM usuarios WHERE email = :email LIMIT 1'
         );
-        $consulta->execute(array(':usuario' => $usuario));
+        $consulta->execute(array(':email' => $email));
         $registro = $consulta->fetch();
     } catch (PDOException $erro) {
         error_log('Falha ao consultar usuário no login: ' . $erro->getMessage());
@@ -95,7 +95,7 @@ function entrar($usuario, $senha)
 
     $_SESSION['usuario_id'] = (int) $registro['id'];
     $_SESSION['usuario_nome'] = (string) $registro['nome'];
-    $_SESSION['usuario_login'] = (string) $registro['usuario'];
+    $_SESSION['usuario_email'] = (string) $registro['email'];
 
     return true;
 }

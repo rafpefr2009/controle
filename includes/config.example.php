@@ -2,7 +2,7 @@
 
 // Modelo de configuração local. Copie para config.php e ajuste os valores.
 define('DB_HOST', 'localhost');
-define('DB_NOME', 'agenda_salao');
+define('DB_NOME', 'controle');
 define('DB_USUARIO', 'root');
 define('DB_SENHA', '');
 

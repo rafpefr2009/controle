@@ -1,11 +1,15 @@
 <?php
 require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/agenda_prototipo.php';
 
 // Sem cadastro/login não existe ação de agendamento no protótipo.
 if (isset($_GET['visitante']) && $_GET['visitante'] === '1') {
     redirecionar('agenda_cliente.php?visitante=1');
 }
+
+// Agendamento é uma ação interna: exige usuário autenticado.
+exigir_login();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data_post = normalizar_data_prototipo(isset($_POST['data']) ? $_POST['data'] : data_referencia_prototipo());

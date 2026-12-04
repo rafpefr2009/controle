@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/agenda_prototipo.php';
 
 $data = normalizar_data_prototipo(isset($_GET['data']) ? $_GET['data'] : data_referencia_prototipo());
@@ -10,6 +11,12 @@ $data_link = urlencode($data);
 // Modo visitante: consulta de horários sem cadastro (sem botão de agendar).
 $visitante = isset($_GET['visitante']) && $_GET['visitante'] === '1';
 $modo_visitante = $visitante;
+
+// A agenda do cliente só é pública no modo visitante; fora dele exige login.
+if (!$visitante) {
+    exigir_login();
+}
+
 $sufixo = $visitante ? '&visitante=1' : '';
 
 $profissionais = profissionais_prototipo();
