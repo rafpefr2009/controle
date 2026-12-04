@@ -239,7 +239,7 @@ require_once __DIR__ . '/includes/header.php';
                             cadastro para agendar.
                         </p>
                         <div class="acesso-cliente-acoes">
-                            <a class="btn btn-primario acesso-botao" href="login_cliente.php">Entrar na área do cliente</a>
+                            <a class="btn btn-primario acesso-botao" href="login_cliente.php">Entrar</a>
                             <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?visitante=1">Ver agenda sem cadastro</a>
                             <a class="btn btn-secundario btn-pequeno" href="cadastro_cliente.php">Criar cadastro</a>
                         </div>
