@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
+exigir_login();
+
 $titulo_pagina = 'Histórico — AgendaSalão';
 $menu_tipo = 'interno';
 $menu_ativo = 'historico';

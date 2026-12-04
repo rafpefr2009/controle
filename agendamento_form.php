@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
+exigir_login();
 require_once __DIR__ . '/includes/agenda_prototipo.php';
 
 $data = normalizar_data_prototipo(isset($_GET['data']) ? $_GET['data'] : data_referencia_prototipo());

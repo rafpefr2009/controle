@@ -1,10 +1,17 @@
 <?php
-require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
 
-// Protótipo: o POST apenas escolhe a agenda de destino; não há autenticação real.
+iniciar_sessao();
+
+// Usuário autenticado volta direto para a home do sistema.
+if (usuario_logado() !== null) {
+    redirecionar('agenda.php');
+}
+
+// O acesso do cliente ainda é simulado; o da recepção passa pelo login autenticado.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $perfil = isset($_POST['perfil']) ? (string) $_POST['perfil'] : '';
-    redirecionar($perfil === 'cliente' ? 'agenda_cliente.php' : 'agenda.php');
+    redirecionar($perfil === 'cliente' ? 'agenda_cliente.php' : 'login.php');
 }
 
 $titulo_pagina = 'AgendaSalão — agenda de atendimentos do salão';
@@ -196,10 +203,10 @@ require_once __DIR__ . '/includes/header.php';
                         <h3 id="titulo-acesso-recepcao">Sou recepcionista</h3>
                         <p class="acesso-perfil-descricao">Acesso à agenda completa, serviços e histórico.</p>
 
-                        <!-- Protótipo: o envio apenas navega para a agenda das atendentes. -->
-                        <form id="form-login-recepcao" name="form-login-recepcao" method="post" action="index.php" data-validar>
+                        <!-- O acesso da recepção é validado no servidor por login.php. -->
+                        <form id="form-login-recepcao" name="form-login-recepcao" method="post" action="login.php" data-validar>
                             <input type="hidden" name="perfil" value="recepcionista">
-                            <input type="hidden" name="csrf_token" value="prototipo">
+                            <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                             <div class="form-campo">
                                 <label class="label-text" for="campo-usuario-recepcao">Usuário</label>
                                 <input class="input" id="campo-usuario-recepcao" name="usuario" type="text"
@@ -234,7 +241,7 @@ require_once __DIR__ . '/includes/header.php';
                         <!-- Protótipo: o envio apenas navega para a agenda do cliente. -->
                         <form id="form-login-cliente" name="form-login-cliente" method="post" action="index.php" data-validar>
                             <input type="hidden" name="perfil" value="cliente">
-                            <input type="hidden" name="csrf_token" value="prototipo">
+                            <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                             <div class="form-campo">
                                 <label class="label-text" for="campo-usuario-cliente">Usuário</label>
                                 <input class="input" id="campo-usuario-cliente" name="usuario" type="text"

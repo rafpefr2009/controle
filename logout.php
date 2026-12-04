@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
 
-// Protótipo: no sistema real, encerrar a sessão e expirar o cookie.
+sair();
 redirecionar('login.php');

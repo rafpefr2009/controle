@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
+exigir_login();
 require_once __DIR__ . '/includes/agenda_prototipo.php';
 
 $data = normalizar_data_prototipo(isset($_GET['data']) ? $_GET['data'] : data_referencia_prototipo());
@@ -9,6 +10,7 @@ $data_link = urlencode($data);
 $profissionais = profissionais_prototipo();
 $agendamentos = agendamentos_prototipo($data);
 $hoje = $data === data_referencia_prototipo();
+$usuario = usuario_logado();
 
 $titulo_pagina = 'Agenda — AgendaSalão';
 $menu_tipo = 'interno';
@@ -22,6 +24,7 @@ require_once __DIR__ . '/includes/header.php';
             <div>
                 <h1>Agenda do dia</h1>
                 <p>
+                    Olá, <?php echo e($usuario['nome']); ?> ·
                     <?php echo e(data_exibicao($data)); ?> ·
                     <?php echo (int) count($agendamentos); ?> atendimentos ·
                     <?php echo (int) count($profissionais); ?> profissionais ·

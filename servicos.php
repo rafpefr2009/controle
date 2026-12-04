@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/includes/funcoes.php';
+require_once __DIR__ . '/includes/auth.php';
+exigir_login();
 require_once __DIR__ . '/includes/agenda_prototipo.php';
 
 $servicos = servicos_prototipo();
