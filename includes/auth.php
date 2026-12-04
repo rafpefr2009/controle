@@ -100,6 +100,84 @@ function entrar($email, $senha)
     return true;
 }
 
+// Retorna os dados do cliente logado ou null.
+function cliente_logado()
+{
+    iniciar_sessao();
+
+    if (empty($_SESSION['cliente_id'])) {
+        return null;
+    }
+
+    return array(
+        'id' => (int) $_SESSION['cliente_id'],
+        'nome' => isset($_SESSION['cliente_nome']) ? (string) $_SESSION['cliente_nome'] : '',
+        'usuario' => isset($_SESSION['cliente_usuario']) ? (string) $_SESSION['cliente_usuario'] : '',
+        'telefone' => isset($_SESSION['cliente_telefone']) ? (string) $_SESSION['cliente_telefone'] : '',
+    );
+}
+
+// Bloqueia a área do cliente para visitantes e impede o cache do botão "voltar".
+function exigir_login_cliente()
+{
+    iniciar_sessao();
+
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
+
+    if (cliente_logado() === null) {
+        redirecionar('login_cliente.php');
+    }
+}
+
+// Valida usuário e senha do cliente. Retorna true quando a sessão é criada.
+function entrar_cliente($usuario, $senha)
+{
+    $usuario = trim((string) $usuario);
+    $senha = (string) $senha;
+
+    if ($usuario === '' || $senha === '') {
+        return false;
+    }
+
+    try {
+        $pdo = db();
+    } catch (PDOException $erro) {
+        error_log('Falha de conexão no login do cliente: ' . $erro->getMessage());
+        return false;
+    }
+
+    try {
+        $consulta = $pdo->prepare(
+            'SELECT id, nome, usuario, telefone, senha_hash, ativo FROM clientes WHERE usuario = :usuario LIMIT 1'
+        );
+        $consulta->execute(array(':usuario' => $usuario));
+        $registro = $consulta->fetch();
+    } catch (PDOException $erro) {
+        error_log('Falha ao consultar cliente no login: ' . $erro->getMessage());
+        return false;
+    }
+
+    if (!$registro || (int) $registro['ativo'] !== 1) {
+        return false;
+    }
+
+    if (!password_verify($senha, $registro['senha_hash'])) {
+        return false;
+    }
+
+    iniciar_sessao();
+    session_regenerate_id(true);
+
+    $_SESSION['cliente_id'] = (int) $registro['id'];
+    $_SESSION['cliente_nome'] = (string) $registro['nome'];
+    $_SESSION['cliente_usuario'] = (string) $registro['usuario'];
+    $_SESSION['cliente_telefone'] = (string) $registro['telefone'];
+
+    return true;
+}
+
 // Encerra a sessão e invalida o cookie.
 function sair()
 {

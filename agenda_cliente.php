@@ -12,10 +12,12 @@ $data_link = urlencode($data);
 $visitante = isset($_GET['visitante']) && $_GET['visitante'] === '1';
 $modo_visitante = $visitante;
 
-// A agenda do cliente só é pública no modo visitante; fora dele exige login.
+// A agenda do cliente só é pública no modo visitante; fora dele exige login do cliente.
 if (!$visitante) {
-    exigir_login();
+    exigir_login_cliente();
 }
+
+$cliente = $visitante ? null : cliente_logado();
 
 $sufixo = $visitante ? '&visitante=1' : '';
 
@@ -47,7 +49,7 @@ require_once __DIR__ . '/includes/header.php';
                 <p>
                     Você está consultando horários <strong>sem cadastro</strong>.
                     Agendar só é permitido para clientes cadastrados e identificados.
-                    <a href="index.php#acesso">Entrar</a> ou
+                    <a href="login_cliente.php">Entrar</a> ou
                     <a href="cadastro_cliente.php">criar cadastro</a>.
                 </p>
             </div>
@@ -56,7 +58,7 @@ require_once __DIR__ . '/includes/header.php';
                 <?php if (isset($_GET['agendado']) && $_GET['agendado'] === '1'): ?>
                     <p>Agendamento registrado no protótipo. Seu atendimento aparecerá na agenda.</p>
                 <?php endif; ?>
-                <p>Você está agendando como <strong>Maria Silva</strong> · (11) 98765-4321.</p>
+                <p>Você está agendando como <strong><?php echo e($cliente['nome']); ?></strong><?php if ($cliente['telefone'] !== ''): ?> · <?php echo e($cliente['telefone']); ?><?php endif; ?>.</p>
             </div>
         <?php endif; ?>
 

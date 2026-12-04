@@ -8,6 +8,11 @@ if (usuario_logado() !== null) {
     redirecionar('agenda.php');
 }
 
+// Cliente autenticado volta direto para a agenda do cliente.
+if (cliente_logado() !== null) {
+    redirecionar('agenda_cliente.php');
+}
+
 $titulo_pagina = 'AgendaSalão — agenda de atendimentos do salão';
 $menu_tipo = 'publico';
 $menu_ativo = 'inicio';
@@ -229,11 +234,13 @@ require_once __DIR__ . '/includes/header.php';
                         <p class="acesso-perfil-descricao">Veja os horários livres e faça seu agendamento manual.</p>
 
                         <p>
-                            Clientes não entram no painel da equipe. Você pode consultar os
-                            horários disponíveis sem cadastro ou criar um cadastro para agendar.
+                            Clientes não entram no painel da equipe. Entre na sua área para ver
+                            seus agendamentos, consulte os horários sem cadastro ou crie um
+                            cadastro para agendar.
                         </p>
                         <div class="acesso-cliente-acoes">
-                            <a class="btn btn-primario acesso-botao" href="agenda_cliente.php?visitante=1">Ver horários sem entrar</a>
+                            <a class="btn btn-primario acesso-botao" href="login_cliente.php">Entrar na área do cliente</a>
+                            <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?visitante=1">Ver agenda sem cadastro</a>
                             <a class="btn btn-secundario btn-pequeno" href="cadastro_cliente.php">Criar cadastro</a>
                         </div>
                         <p class="acesso-atalho">A agenda do cliente é pública para consulta.</p>

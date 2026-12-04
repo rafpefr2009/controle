@@ -44,7 +44,9 @@ $base_publico = (basename($_SERVER['PHP_SELF']) === 'index.php') ? '' : 'index.p
                 <?php endif; ?>
             </nav>
 
-            <?php if ($menu_tipo === 'publico' || ($menu_tipo === 'cliente' && $modo_visitante)): ?>
+            <?php if ($menu_tipo === 'cliente' && $modo_visitante): ?>
+                <a class="btn btn-primario btn-pequeno" href="login_cliente.php">Entrar</a>
+            <?php elseif ($menu_tipo === 'publico'): ?>
                 <a class="btn btn-primario btn-pequeno" href="<?php echo e($base_publico); ?>#acesso">Entrar</a>
             <?php elseif ($menu_tipo === 'cliente'): ?>
                 <a class="btn btn-secundario btn-pequeno" href="logout.php">Sair</a>

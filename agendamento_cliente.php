@@ -8,8 +8,9 @@ if (isset($_GET['visitante']) && $_GET['visitante'] === '1') {
     redirecionar('agenda_cliente.php?visitante=1');
 }
 
-// Agendamento é uma ação interna: exige usuário autenticado.
-exigir_login();
+// Agendamento é uma ação interna: exige cliente autenticado.
+exigir_login_cliente();
+$cliente = cliente_logado();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data_post = normalizar_data_prototipo(isset($_POST['data']) ? $_POST['data'] : data_referencia_prototipo());
@@ -59,7 +60,7 @@ require_once __DIR__ . '/includes/header.php';
         <header class="pagina-cabecalho">
             <div>
                 <h1>Novo agendamento</h1>
-                <p>Cliente identificado: Maria Silva · <?php echo e(data_exibicao($data)); ?></p>
+                <p>Cliente identificado: <?php echo e($cliente['nome']); ?> · <?php echo e(data_exibicao($data)); ?></p>
             </div>
             <a class="btn btn-secundario" href="<?php echo e($voltar); ?>">Voltar à agenda</a>
         </header>
@@ -109,13 +110,13 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="form-campo">
                         <label class="label-text" for="campo-cliente-cliente">Cliente</label>
                         <input class="input" id="campo-cliente-cliente" name="cliente" type="text"
-                               value="Maria Silva" readonly aria-describedby="ajuda-cliente-cliente">
+                               value="<?php echo e($cliente['nome']); ?>" readonly aria-describedby="ajuda-cliente-cliente">
                         <p class="campo-ajuda" id="ajuda-cliente-cliente">Seu cadastro foi identificado automaticamente.</p>
                     </div>
                     <div class="form-campo">
                         <label class="label-text" for="campo-telefone-cliente">Telefone</label>
                         <input class="input" id="campo-telefone-cliente" name="telefone" type="tel"
-                               value="(11) 98765-4321" readonly>
+                               value="<?php echo e($cliente['telefone']); ?>" readonly>
                     </div>
                 </div>
 
