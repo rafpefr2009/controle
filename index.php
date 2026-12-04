@@ -197,20 +197,24 @@ require_once __DIR__ . '/includes/header.php';
                         <p class="acesso-perfil-descricao">Acesso à agenda completa, serviços e histórico.</p>
 
                         <!-- Protótipo: o envio apenas navega para a agenda das atendentes. -->
-                        <form method="post" action="index.php">
+                        <form id="form-login-recepcao" name="form-login-recepcao" method="post" action="index.php" data-validar>
                             <input type="hidden" name="perfil" value="recepcionista">
                             <input type="hidden" name="csrf_token" value="prototipo">
                             <div class="form-campo">
                                 <label class="label-text" for="campo-usuario-recepcao">Usuário</label>
                                 <input class="input" id="campo-usuario-recepcao" name="usuario" type="text"
                                        value="recepcao" autocomplete="username" required
+                                       minlength="3" pattern="[A-Za-z0-9._-]+"
+                                       data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
+                                       data-mensagem-padrao="Use apenas letras, números, ponto, hífen ou sublinhado."
                                        placeholder="Ex.: recepcao" aria-describedby="ajuda-usuario-recepcao">
                                 <p class="campo-ajuda" id="ajuda-usuario-recepcao">Usuário de demonstração: recepcao</p>
                             </div>
                             <div class="form-campo">
                                 <label class="label-text" for="campo-senha-recepcao">Senha</label>
                                 <input class="input" id="campo-senha-recepcao" name="senha" type="password"
-                                       autocomplete="current-password" required
+                                       autocomplete="current-password" required minlength="6"
+                                       data-mensagem-curta="A senha deve ter ao menos 6 caracteres."
                                        placeholder="••••••••" aria-describedby="ajuda-senha-recepcao">
                                 <p class="campo-ajuda" id="ajuda-senha-recepcao">Senha de demonstração: senha123</p>
                             </div>
@@ -228,20 +232,24 @@ require_once __DIR__ . '/includes/header.php';
                         <p class="acesso-perfil-descricao">Veja os horários livres e faça seu agendamento manual.</p>
 
                         <!-- Protótipo: o envio apenas navega para a agenda do cliente. -->
-                        <form method="post" action="index.php">
+                        <form id="form-login-cliente" name="form-login-cliente" method="post" action="index.php" data-validar>
                             <input type="hidden" name="perfil" value="cliente">
                             <input type="hidden" name="csrf_token" value="prototipo">
                             <div class="form-campo">
                                 <label class="label-text" for="campo-usuario-cliente">Usuário</label>
                                 <input class="input" id="campo-usuario-cliente" name="usuario" type="text"
                                        value="maria.silva" autocomplete="username" required
+                                       minlength="3" pattern="[A-Za-z0-9._-]+"
+                                       data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
+                                       data-mensagem-padrao="Use apenas letras, números, ponto, hífen ou sublinhado."
                                        placeholder="Ex.: maria.silva" aria-describedby="ajuda-usuario-cliente">
                                 <p class="campo-ajuda" id="ajuda-usuario-cliente">Usuário de demonstração: maria.silva</p>
                             </div>
                             <div class="form-campo">
                                 <label class="label-text" for="campo-senha-cliente">Senha</label>
                                 <input class="input" id="campo-senha-cliente" name="senha" type="password"
-                                       autocomplete="current-password" required
+                                       autocomplete="current-password" required minlength="6"
+                                       data-mensagem-curta="A senha deve ter ao menos 6 caracteres."
                                        placeholder="••••••••" aria-describedby="ajuda-senha-cliente">
                                 <p class="campo-ajuda" id="ajuda-senha-cliente">Senha de demonstração: cliente123</p>
                             </div>

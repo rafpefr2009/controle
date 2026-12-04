@@ -41,7 +41,8 @@ require_once __DIR__ . '/includes/header.php';
             <form method="get" action="agenda.php">
                 <div class="controle-data">
                     <label class="label-text" for="campo-data">Data</label>
-                    <input class="input" id="campo-data" name="data" type="date" value="<?php echo e($data); ?>">
+                    <input class="input" id="campo-data" name="data" type="date"
+                           value="<?php echo e($data); ?>" data-navegar-agenda>
                     <button class="btn btn-secundario btn-pequeno" type="submit">Ir para a data</button>
                 </div>
             </form>

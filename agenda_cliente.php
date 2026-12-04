@@ -60,7 +60,8 @@ require_once __DIR__ . '/includes/header.php';
                 <?php endif; ?>
                 <div class="controle-data">
                     <label class="label-text" for="campo-data-cliente">Data</label>
-                    <input class="input" id="campo-data-cliente" name="data" type="date" value="<?php echo e($data); ?>">
+                    <input class="input" id="campo-data-cliente" name="data" type="date"
+                           value="<?php echo e($data); ?>" data-navegar-agenda>
                     <button class="btn btn-secundario btn-pequeno" type="submit">Ir para a data</button>
                 </div>
             </form>

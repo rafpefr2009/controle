@@ -42,13 +42,14 @@ require_once __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <div class="cadastro-grade">
-            <form class="formulario" method="post" action="cadastro_cliente.php">
+            <form class="formulario" method="post" action="cadastro_cliente.php" data-validar>
                 <input type="hidden" name="csrf_token" value="prototipo">
 
                 <div class="form-campo">
                     <label class="label-text" for="campo-nome-cliente">Nome completo</label>
                     <input class="input" id="campo-nome-cliente" name="nome" type="text"
-                           value="Maria Silva" autocomplete="name" required
+                           value="Maria Silva" autocomplete="name" required minlength="3"
+                           data-mensagem-curta="Informe o nome completo."
                            placeholder="Ex.: Maria Silva" aria-describedby="ajuda-nome-cliente">
                     <p class="campo-ajuda" id="ajuda-nome-cliente">Como seu nome aparecerá no agendamento.</p>
                 </div>
@@ -58,6 +59,9 @@ require_once __DIR__ . '/includes/header.php';
                         <label class="label-text" for="campo-usuario-cadastro">Usuário</label>
                         <input class="input" id="campo-usuario-cadastro" name="usuario" type="text"
                                value="maria.silva" autocomplete="username" required
+                               minlength="3" pattern="[A-Za-z0-9.]+"
+                               data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
+                               data-mensagem-padrao="Use apenas letras, números ou ponto."
                                placeholder="Ex.: maria.silva" aria-describedby="ajuda-usuario-cadastro">
                         <?php if ($estado === 'erro'): ?>
                             <p class="erro-campo" id="ajuda-usuario-cadastro">Esse usuário já está em uso.</p>
@@ -77,7 +81,8 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="form-campo<?php echo $estado === 'erro' ? ' campo-erro' : ''; ?>">
                         <label class="label-text" for="campo-senha-cadastro">Senha</label>
                         <input class="input" id="campo-senha-cadastro" name="senha" type="password"
-                               autocomplete="new-password" required
+                               autocomplete="new-password" required minlength="8"
+                               data-mensagem-curta="A senha deve ter ao menos 8 caracteres."
                                placeholder="••••••••" aria-describedby="ajuda-senha-cadastro">
                         <?php if ($estado === 'erro'): ?>
                             <p class="erro-campo" id="ajuda-senha-cadastro">A senha deve ter ao menos 8 caracteres.</p>
@@ -88,7 +93,12 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="form-campo">
                         <label class="label-text" for="campo-confirmar-senha">Confirmar senha</label>
                         <input class="input" id="campo-confirmar-senha" name="confirmar_senha" type="password"
-                               autocomplete="new-password" required placeholder="••••••••">
+                               autocomplete="new-password" required minlength="8"
+                               data-igual-a="campo-senha-cadastro"
+                               data-depende-de="campo-senha-cadastro"
+                               data-mensagem-igual="As senhas não conferem."
+                               data-mensagem-curta="A confirmação deve ter ao menos 8 caracteres."
+                               placeholder="••••••••">
                     </div>
                 </div>
 

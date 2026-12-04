@@ -66,14 +66,16 @@ require_once __DIR__ . '/includes/header.php';
                 <?php endif; ?>
             </div>
 
-        <form class="formulario" method="post" action="agendamento_form.php">
+        <form class="formulario" method="post" action="agendamento_form.php" data-validar>
             <input type="hidden" name="data" value="<?php echo e($data); ?>">
 
             <div class="form-linha">
                 <div class="form-campo">
                     <label class="label-text" for="campo-cliente">Cliente</label>
                     <input class="input" id="campo-cliente" name="cliente" type="text"
-                           value="Maria Silva" required placeholder="Nome da cliente">
+                           value="Maria Silva" required minlength="3"
+                           data-mensagem-curta="Informe o nome da cliente."
+                           placeholder="Nome da cliente">
                 </div>
                 <div class="form-campo">
                     <label class="label-text" for="campo-telefone">Telefone</label>
@@ -116,6 +118,8 @@ require_once __DIR__ . '/includes/header.php';
                     <label class="label-text" for="campoHoraInicio">Hora de início</label>
                     <input class="input" id="campoHoraInicio" name="hora_inicio" type="time"
                            value="<?php echo e($hora_sugerida); ?>" step="1800" required
+                           data-regra="expediente" data-depende-de="campoDuracao"
+                           data-mensagem-passo="Escolha um horário em intervalos de 30 minutos."
                            <?php echo $data === data_referencia_prototipo() ? 'aria-describedby="erro-hora"' : ''; ?>>
                     <?php if ($data === data_referencia_prototipo()): ?>
                         <p class="erro-campo" id="erro-hora">Horário ocupado. Escolha um dos horários livres acima.</p>
