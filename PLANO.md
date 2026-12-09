@@ -549,6 +549,44 @@ controle/
 
 ---
 
+## 10.3 Fase 10 — Persistência no MySQL (mudança de escopo)
+
+> A pedido do responsável, as telas deixaram de usar dados fictícios e passaram
+> a ler e gravar no MySQL. O modelo lógico está em `MODELO.md`; a atualização de
+> um banco existente fica em `sql/migracao_v2.sql`.
+
+- [x] **T10.1 — Modelo lógico, schema e seed**
+  - `MODELO.md`, `sql/schema.sql` e `sql/seed.sql` com as seis tabelas, FKs,
+    índices, CHECKs e dados de demonstração.
+  - **Verificar:** instalação limpa cria e popula o banco sem erros.
+
+- [x] **T10.2 — Migração não destrutiva**
+  - `sql/migracao_v2.sql` preserva os clientes existentes, normaliza telefones,
+    cria e-mail derivado do usuário legado e adiciona as novas tabelas/colunas.
+  - **Verificar:** login antigo por `usuario` continua funcionando.
+
+- [x] **T10.3 — Login e cadastro de clientes no banco**
+  - `login_cliente.php` aceita e-mail ou usuário legado; `cadastro_cliente.php`
+    cria titular com telefone obrigatório e senha com hash.
+
+- [x] **T10.4 — Agenda e agendamentos no banco**
+  - `agenda.php`, `agenda_cliente.php`, `agendamento_form.php`,
+    `agendamento_cliente.php` e `agendamento_acao.php` usam consultas
+    preparadas, transação de conflito e privacidade do cliente.
+
+- [x] **T10.5 — Serviços no banco**
+  - `servicos.php` e `servico_form.php` criam, editam e inativam/reativam.
+
+- [x] **T10.6 — Histórico com filtros**
+  - `historico.php` filtra por cliente, profissional, período e status e mantém
+    o resumo para impressão.
+
+- [x] **T10.7 — Verificação da fase**
+  - `php -l` em todos os arquivos, matriz de conflito, login interno e do
+    cliente, CRUD de serviço, privacidade e instalação limpa do schema.
+
+---
+
 ## 11. Critério de pronto (resumo)
 
 - [ ] F1 a F5 com todos os critérios de aceitação verificados.
