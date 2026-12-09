@@ -17,14 +17,28 @@ if ($cliente_db === null || (int) $cliente_db['ativo'] !== 1) {
     redirecionar('login_cliente.php');
 }
 
+$ids_visiveis = ids_clientes_visiveis($cliente_db);
+$id = isset($_POST['id']) ? (int) $_POST['id'] : (isset($_GET['id']) ? (int) $_GET['id'] : 0);
+$agendamento = $id > 0 ? buscar_agendamento($id) : null;
+$editando = $agendamento !== null
+    && $agendamento['cliente_id'] !== null
+    && isset($ids_visiveis[(int) $agendamento['cliente_id']]);
+$nao_encontrado = $id > 0 && !$editando;
+if ($nao_encontrado) {
+    $agendamento = null;
+}
+
 $profissionais = profissionais_ativos();
 $servicos = servicos_ativos();
 
-$data = normalizar_data(isset($_POST['data']) ? $_POST['data'] : (isset($_GET['data']) ? $_GET['data'] : data_referencia()));
+$data = normalizar_data(isset($_POST['data']) ? $_POST['data'] : (isset($_GET['data']) ? $_GET['data'] : ($editando ? (string) $agendamento['data'] : data_referencia())));
 
 $profissional_padrao = 0;
 if ($cliente_db['profissional_preferido_id'] !== null) {
     $profissional_padrao = (int) $cliente_db['profissional_preferido_id'];
+}
+if ($editando && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    $profissional_padrao = (int) $agendamento['profissional_id'];
 }
 
 $profissional_id = isset($_POST['profissional_id'])
@@ -32,7 +46,7 @@ $profissional_id = isset($_POST['profissional_id'])
     : (isset($_GET['profissional']) ? (int) $_GET['profissional'] : $profissional_padrao);
 $servico_id = isset($_POST['servico_id'])
     ? (int) $_POST['servico_id']
-    : (isset($_GET['servico']) ? (int) $_GET['servico'] : 0);
+    : (isset($_GET['servico']) ? (int) $_GET['servico'] : ($editando && $_SERVER['REQUEST_METHOD'] !== 'POST' ? (int) $agendamento['servico_id'] : 0));
 
 // Valida a seleção contra a lista de ativos; sem seleção, usa o primeiro.
 $ids_profissionais = array();
@@ -56,15 +70,22 @@ $duracao = $servico !== null ? (int) $servico['duracao_min'] : 0;
 $valor = $servico !== null ? (float) $servico['valor_padrao'] : 0.0;
 
 $erros = array();
-$aviso = '';
 $hora_informada = isset($_POST['hora_inicio'])
     ? trim((string) $_POST['hora_inicio'])
-    : (isset($_GET['hora']) ? trim((string) $_GET['hora']) : '');
-$observacoes = isset($_POST['observacoes']) ? trim((string) $_POST['observacoes']) : '';
+    : (isset($_GET['hora']) ? trim((string) $_GET['hora']) : ($editando && $_SERVER['REQUEST_METHOD'] !== 'POST' ? substr((string) $agendamento['hora_inicio'], 0, 5) : ''));
+$observacoes = isset($_POST['observacoes']) ? trim((string) $_POST['observacoes']) : ($editando && $_SERVER['REQUEST_METHOD'] !== 'POST' ? (string) ($agendamento['observacoes'] ?? '') : '');
 $hora = $hora_informada;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     validar_csrf();
+
+    if ($nao_encontrado) {
+        $erros[] = 'Agendamento não encontrado.';
+    }
+
+    if ($editando && (string) $agendamento['status'] !== 'agendado') {
+        $erros[] = 'Somente agendamentos com status "agendado" podem ser editados.';
+    }
 
     if ($servico === null) {
         $erros[] = 'Escolha um serviço válido.';
@@ -94,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (count($erros) === 0) {
         try {
-            $resultado = criar_agendamento(array(
+            $dados = array(
                 'cliente_id' => (int) $cliente_db['id'],
                 'cliente_nome' => (string) $cliente_db['nome'],
                 'cliente_telefone' => (string) $cliente_db['telefone'],
@@ -106,23 +127,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'valor' => $valor,
                 'observacoes' => $observacoes,
                 'criado_por_usuario_id' => null,
-            ));
+            );
 
-            if ($resultado['ok']) {
-                redirecionar('agenda_cliente.php?data=' . urlencode($data) . '&agendado=1');
+            if ($editando) {
+                $resultado = atualizar_agendamento($id, $dados);
+                if ($resultado['ok']) {
+                    redirecionar('agenda_cliente.php?data=' . urlencode($data) . '&atualizado=1');
+                }
+            } else {
+                $resultado = criar_agendamento($dados);
+                if ($resultado['ok']) {
+                    redirecionar('agenda_cliente.php?data=' . urlencode($data) . '&agendado=1');
+                }
             }
 
             $erros[] = 'Conflito de horário: já existe atendimento que sobrepõe ou encosta nesse intervalo. Escolha um dos horários livres.';
         } catch (PDOException $erro) {
-            error_log('Falha ao criar agendamento do cliente: ' . $erro->getMessage());
-            $erros[] = 'Não foi possível registrar o agendamento. Tente novamente.';
+            error_log('Falha ao salvar agendamento do cliente: ' . $erro->getMessage());
+            $erros[] = 'Não foi possível salvar o agendamento. Tente novamente.';
         }
     }
 }
 
 $agendamentos = agendamentos_do_dia($data);
 $livres = $profissional_id > 0 && $duracao > 0
-    ? horarios_livres($agendamentos, $profissional_id, $duracao)
+    ? horarios_livres($agendamentos, $profissional_id, $duracao, $editando ? $id : 0)
     : array();
 
 $hora_invalida = $hora !== '' && !in_array($hora, $livres, true);
@@ -140,7 +169,7 @@ foreach ($profissionais as $profissional) {
     }
 }
 
-$titulo_pagina = 'Novo agendamento — AgendaSalão';
+$titulo_pagina = ($editando ? 'Editar agendamento' : 'Novo agendamento') . ' — AgendaSalão';
 $menu_tipo = 'cliente';
 $menu_ativo = 'agendamento';
 require_once __DIR__ . '/includes/header.php';
@@ -150,21 +179,17 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container">
         <header class="pagina-cabecalho">
             <div>
-                <h1>Novo agendamento</h1>
-                <p>Cliente identificado: <?php echo e($cliente_db['nome']); ?> · <?php echo e(data_exibicao($data)); ?></p>
+                <h1><?php echo $editando ? 'Editar agendamento' : 'Novo agendamento'; ?></h1>
+                <p><?php echo e(data_exibicao($data)); ?> · escolha um horário livre para confirmar.</p>
             </div>
             <a class="btn btn-secundario" href="<?php echo e($voltar); ?>">Voltar à agenda</a>
         </header>
 
-        <div class="mensagem-aviso" role="note">
-            <p>
-                Agendamentos só podem ser feitos por clientes cadastrados.
-                Expediente das 07:00 às 20:00, com almoço das 12:00 às 14:00.
-                O último início pela manhã depende da duração do serviço;
-                a tarde recomeça às 14:00. Horários ocupados ou que encostam
-                em outro atendimento são recusados.
-            </p>
-        </div>
+        <?php if ($nao_encontrado): ?>
+            <div class="mensagem-erro" role="alert">
+                <p>Agendamento não encontrado. <a href="agenda_cliente.php">Voltar à agenda</a>.</p>
+            </div>
+        <?php endif; ?>
 
         <?php if (count($erros) > 0): ?>
             <div class="mensagem-erro" role="alert">
@@ -174,41 +199,46 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         <?php endif; ?>
 
-        <?php if ($hora_invalida && $_SERVER['REQUEST_METHOD'] !== 'POST'): ?>
-            <div class="mensagem-erro" role="alert">
-                <p>Horário ocupado ou fora da duração do serviço. Escolha um dos horários livres listados abaixo.</p>
-            </div>
-        <?php endif; ?>
-
-        <?php if (count($profissionais) === 0 || count($servicos) === 0): ?>
-            <div class="mensagem-erro" role="alert">
-                <p>Não há profissionais ou serviços ativos no momento. Tente novamente mais tarde.</p>
-            </div>
-        <?php else: ?>
-            <form class="form-profissional no-print" method="get" action="agendamento_cliente.php">
-                <input type="hidden" name="data" value="<?php echo e($data); ?>">
-                <label class="label-text" for="campo-profissional-selecao">Ver horários de</label>
-                <select class="input" id="campo-profissional-selecao" name="profissional">
-                    <?php foreach ($profissionais as $profissional): ?>
-                        <option value="<?php echo (int) $profissional['id']; ?>"<?php echo (int) $profissional['id'] === $profissional_id ? ' selected' : ''; ?>>
-                            <?php echo e($profissional['nome']); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-                <label class="label-text" for="campoServicoConsulta">Serviço</label>
-                <select class="input" id="campoServicoConsulta" name="servico">
-                    <?php foreach ($servicos as $opcao): ?>
-                        <option value="<?php echo (int) $opcao['id']; ?>"<?php echo (int) $opcao['id'] === $servico_id ? ' selected' : ''; ?>>
-                            <?php echo e($opcao['nome'] . ' · ' . (int) $opcao['duracao_min'] . ' min'); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-                <button class="btn btn-secundario btn-pequeno" type="submit">Atualizar horários</button>
+        <?php if (!$nao_encontrado): ?>
+            <form class="filtros" method="get" action="agendamento_cliente.php">
+                <?php if ($editando): ?>
+                    <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
+                <?php endif; ?>
+                <div class="form-campo">
+                    <label class="label-text" for="filtro-data">Data</label>
+                    <input class="input" id="filtro-data" name="data" type="date" value="<?php echo e($data); ?>">
+                </div>
+                <div class="form-campo">
+                    <label class="label-text" for="filtro-profissional">Profissional</label>
+                    <select class="input" id="filtro-profissional" name="profissional">
+                        <?php foreach ($profissionais as $profissional): ?>
+                            <option value="<?php echo (int) $profissional['id']; ?>"<?php echo (int) $profissional['id'] === $profissional_id ? ' selected' : ''; ?>>
+                                <?php echo e($profissional['nome']); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="form-campo">
+                    <label class="label-text" for="filtro-servico">Serviço</label>
+                    <select class="input" id="filtro-servico" name="servico">
+                        <?php foreach ($servicos as $opcao): ?>
+                            <option value="<?php echo (int) $opcao['id']; ?>"<?php echo (int) $opcao['id'] === $servico_id ? ' selected' : ''; ?>>
+                                <?php echo e($opcao['nome'] . ' · ' . (int) $opcao['duracao_min'] . ' min'); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="filtros-acoes">
+                    <button class="btn btn-secundario btn-pequeno" type="submit">Atualizar horários</button>
+                </div>
             </form>
 
             <div class="cliente-agendamento-grade">
                 <form class="formulario" method="post" action="agendamento_cliente.php" data-validar>
                     <?php echo csrf_campo(); ?>
+                    <?php if ($editando): ?>
+                        <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
+                    <?php endif; ?>
                     <input type="hidden" name="data" value="<?php echo e($data); ?>">
 
                     <div class="form-linha">
@@ -286,7 +316,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="form-rodape">
-                        <button class="btn btn-primario" type="submit">Confirmar agendamento</button>
+                        <button class="btn btn-primario" type="submit"><?php echo $editando ? 'Salvar alterações' : 'Confirmar agendamento'; ?></button>
                         <a class="btn btn-secundario" href="<?php echo e($voltar); ?>">Cancelar</a>
                     </div>
                 </form>
@@ -319,7 +349,6 @@ require_once __DIR__ . '/includes/header.php';
                         <?php else: ?>
                             <p>Nenhum horário livre para este serviço na data escolhida.</p>
                         <?php endif; ?>
-                        <p class="acesso-nota">Clique em um horário para preencher o formulário.</p>
                     </div>
                 </aside>
             </div>

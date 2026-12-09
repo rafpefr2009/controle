@@ -1148,7 +1148,7 @@ textarea {
 .cadastro-grade,
 .cliente-agendamento-grade {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
     gap: 24px;
     align-items: start;
 }
@@ -1157,6 +1157,12 @@ textarea {
 .cliente-agendamento-grade .formulario {
     width: 100%;
     max-width: none;
+    min-width: 0;
+}
+
+.cliente-livres {
+    min-width: 0;
+    width: 100%;
 }
 
 .lista-regras {
