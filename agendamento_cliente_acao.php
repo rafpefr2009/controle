@@ -26,7 +26,10 @@ if ($id <= 0 || $acao !== 'cancelar') {
 }
 
 $agendamento = buscar_agendamento($id);
-$ids_visiveis = ids_clientes_visiveis($cliente_db);
+$ids_visiveis = array();
+foreach (clientes_visiveis_ids((int) $cliente_db['id']) as $id_visivel) {
+    $ids_visiveis[(int) $id_visivel] = true;
+}
 $pertence_ao_cliente = $agendamento !== null
     && $agendamento['cliente_id'] !== null
     && isset($ids_visiveis[(int) $agendamento['cliente_id']]);

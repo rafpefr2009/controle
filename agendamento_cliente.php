@@ -17,7 +17,10 @@ if ($cliente_db === null || (int) $cliente_db['ativo'] !== 1) {
     redirecionar('login_cliente.php');
 }
 
-$ids_visiveis = ids_clientes_visiveis($cliente_db);
+$ids_visiveis = array();
+foreach (clientes_visiveis_ids((int) $cliente_db['id']) as $id_visivel) {
+    $ids_visiveis[(int) $id_visivel] = true;
+}
 $id = isset($_POST['id']) ? (int) $_POST['id'] : (isset($_GET['id']) ? (int) $_GET['id'] : 0);
 $agendamento = $id > 0 ? buscar_agendamento($id) : null;
 $editando = $agendamento !== null

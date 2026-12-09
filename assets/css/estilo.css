@@ -1,5 +1,11 @@
 /* AgendaSalão — estilos base e componentes, sem dependências externas. */
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 :root {
     --cor-primaria: #5b21b6;
     --cor-primaria-suave: #ede9fe;
@@ -311,16 +317,14 @@ textarea {
     font-variant-numeric: tabular-nums;
 }
 
-.previa-grade,
-.agenda-grade {
+.previa-grade {
     display: flex;
     border: 1px solid var(--cor-borda);
     border-radius: 8px;
     overflow: hidden;
 }
 
-.previa-eixo,
-.eixo-horas {
+.previa-eixo {
     flex: 0 0 52px;
     background-color: var(--cor-fundo);
 }
@@ -335,8 +339,7 @@ textarea {
     height: 780px;
 }
 
-.previa-eixo span,
-.eixo-horas span {
+.previa-eixo span {
     position: absolute;
     right: 6px;
     color: var(--cor-texto-suave);
@@ -351,21 +354,18 @@ textarea {
     text-transform: uppercase;
 }
 
-.previa-colunas,
-.colunas-profissionais {
+.previa-colunas {
     display: flex;
     flex: 1;
     min-width: 0;
     overflow-x: auto;
 }
 
-.previa-coluna,
-.coluna-profissional {
+.previa-coluna {
     flex: 1 0 150px;
 }
 
-.previa-coluna h3,
-.coluna-profissional h3 {
+.previa-coluna h3 {
     margin: 0;
     padding: 8px;
     border-bottom: 1px solid var(--cor-borda);
@@ -374,8 +374,7 @@ textarea {
     text-align: center;
 }
 
-.previa-trilha,
-.trilha {
+.previa-trilha {
     position: relative;
     height: 780px;
     background-image: repeating-linear-gradient(
@@ -385,6 +384,136 @@ textarea {
         #f3f4f6 59px,
         #f3f4f6 60px
     );
+}
+
+/* Agenda corrida (horizontal): profissionais na lateral, horários no topo. */
+.agenda-timeline {
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    overflow-x: auto;
+    overflow-y: clip;
+    background-color: var(--cor-superficie);
+}
+
+.timeline-cabecalho,
+.timeline-linha {
+    display: flex;
+    min-width: 1180px;
+}
+
+.timeline-cabecalho {
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.timeline-canto,
+.timeline-profissional {
+    flex: 0 0 150px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-right: 1px solid var(--cor-borda);
+}
+
+.timeline-canto {
+    padding: 10px 12px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-suave);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.timeline-horas {
+    display: flex;
+    flex: 1;
+}
+
+.timeline-hora {
+    flex: 0 0 120px;
+    padding: 10px 8px;
+    border-right: 1px solid #eef0f2;
+    color: var(--cor-texto-suave);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+
+.timeline-hora:last-child {
+    border-right: 0;
+}
+
+.timeline-hora-almoco {
+    flex-basis: 240px;
+    background-color: #f3f4f6;
+    text-align: center;
+    font-weight: 600;
+}
+
+.timeline-linha {
+    border-bottom: 1px solid var(--cor-borda);
+    min-height: 84px;
+}
+
+.timeline-linha:last-child {
+    border-bottom: 0;
+}
+
+.timeline-profissional {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background-color: var(--cor-superficie);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.timeline-faixa {
+    position: relative;
+    flex: 1;
+    min-height: 84px;
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent 119px,
+        #f3f4f6 119px,
+        #f3f4f6 120px
+    );
+}
+
+.timeline-almoco {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(243, 244, 246, 0.92);
+    border-left: 1px dashed #9ca3af;
+    border-right: 1px dashed #9ca3af;
+    pointer-events: none;
+}
+
+.timeline-agora {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #dc2626;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.timeline-faixa .bloco {
+    top: 8px;
+    bottom: 8px;
+    right: auto;
+    padding: 6px 8px;
+}
+
+.timeline-faixa .bloco-link {
+    padding-right: 40px;
+}
+
+.timeline-faixa .bloco-acoes {
+    top: 6px;
+    right: 6px;
 }
 
 /* Almoço: 12:00–14:00 (300px a 420px na grade). */
@@ -1165,6 +1294,17 @@ textarea {
     width: 100%;
 }
 
+.form-campo {
+    min-width: 0;
+}
+
+.form-campo .input,
+.form-campo select,
+.form-campo textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .lista-regras {
     margin: 8px 0 16px;
     padding-left: 20px;
@@ -1259,7 +1399,7 @@ textarea {
     margin-top: 12px;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1100px) {
     .acesso-perfis,
     .cadastro-grade,
     .cliente-agendamento-grade,

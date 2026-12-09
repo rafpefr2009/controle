@@ -13,7 +13,7 @@ if (cliente_logado() !== null) {
     redirecionar('agenda_cliente.php');
 }
 
-$titulo_pagina = 'AgendaSalão — agenda de atendimentos do salão';
+$titulo_pagina = 'AgendaSalão - agenda de atendimentos do salão';
 $menu_tipo = 'publico';
 $menu_ativo = 'inicio';
 require_once __DIR__ . '/includes/header.php';
@@ -38,87 +38,79 @@ require_once __DIR__ . '/includes/header.php';
                 <ul class="hero-metricas">
                     <li><strong>3</strong> profissionais</li>
                     <li><strong>07:00–20:00</strong> de expediente · almoço 12:00–14:00</li>
+                    <li><strong>PDF</strong> para imprimir</li>
                 </ul>
             </div>
 
             <div class="previa" aria-label="Prévia da agenda do dia">
                 <div class="previa-cabecalho">
                     <h2>Agenda do dia</h2>
-                    <p>Quinta, 17/11/2026 · 07:00–20:00 · almoço 12:00–14:00</p>
+                    <p>terça-feira, 9 de dezembro de 2026 · 6 atendimentos · 3 profissionais</p>
                 </div>
-                <div class="previa-grade">
-                    <div class="previa-eixo" aria-hidden="true">
-                        <div class="eixo-cabecalho"></div>
-                        <div class="eixo-marcas">
-                            <span style="top: 0">07:00</span>
-                            <span style="top: 120px">09:00</span>
-                            <span style="top: 240px">11:00</span>
-                            <span style="top: 300px">12:00</span>
-                            <span class="marca-almoco" style="top: 360px">almoço</span>
-                            <span style="top: 420px">14:00</span>
-                            <span style="top: 540px">16:00</span>
-                            <span style="top: 660px">18:00</span>
-                            <span style="top: 776px">20:00</span>
+                <div class="agenda-timeline">
+                    <div class="timeline-cabecalho">
+                        <div class="timeline-canto">Profissional</div>
+                        <div class="timeline-horas" aria-hidden="true">
+                            <div class="timeline-hora">07:00</div>
+                            <div class="timeline-hora">08:00</div>
+                            <div class="timeline-hora">09:00</div>
+                            <div class="timeline-hora">10:00</div>
+                            <div class="timeline-hora">11:00</div>
+                            <div class="timeline-hora timeline-hora-almoco">12:00 - 14:00 Almoço</div>
+                            <div class="timeline-hora">14:00</div>
+                            <div class="timeline-hora">15:00</div>
+                            <div class="timeline-hora">16:00</div>
+                            <div class="timeline-hora">17:00</div>
+                            <div class="timeline-hora">18:00</div>
+                            <div class="timeline-hora">19:00</div>
                         </div>
                     </div>
-                    <div class="previa-colunas">
-                        <div class="previa-coluna">
-                            <h3>Ana</h3>
-                            <div class="previa-trilha">
-                                <div class="faixa-almoco" aria-hidden="true"><span>Almoço · 12:00–14:00</span></div>
-                                <a class="previa-bloco status-agendado" href="#acesso"
-                                   style="top: 30px; height: 60px"
-                                   aria-label="Ana, 07:30, Maria Silva, corte feminino, agendado">
+                    <div class="timeline-corpo">
+                        <div class="timeline-linha">
+                            <div class="timeline-profissional">Ana</div>
+                            <div class="timeline-faixa">
+                                <div class="timeline-almoco" style="left: 600px; width: 240px;" aria-hidden="true"></div>
+                                <a class="bloco status-agendado" href="#acesso" style="left: 60px; width: 120px; top: 8px; bottom: 8px; right: auto;" aria-label="Ana, 07:30, Maria Silva, corte feminino, agendado">
                                     <strong>07:30 · Maria Silva</strong>
-                                    <span>Corte feminino · R$ 120,00</span>
-                                    <span class="previa-status">agendado</span>
+                                    <span>Corte feminino</span>
+                                    <span class="rotulo-status">agendado</span>
                                 </a>
-                                <a class="previa-bloco status-realizado" href="#acesso"
-                                   style="top: 270px; height: 30px"
-                                   aria-label="Ana, 11:30, Rosa Lima, corte masculino, realizado">
+                                <a class="bloco status-realizado" href="#acesso" style="left: 540px; width: 60px; top: 8px; bottom: 8px; right: auto;" aria-label="Ana, 11:30, Rosa Lima, corte masculino, realizado">
                                     <strong>11:30 · Rosa Lima</strong>
-                                    <span>Corte masculino · R$ 70,00</span>
-                                    <span class="previa-status">realizado</span>
+                                    <span>Corte masculino</span>
+                                    <span class="rotulo-status">realizado</span>
                                 </a>
                             </div>
                         </div>
-                        <div class="previa-coluna">
-                            <h3>Carla</h3>
-                            <div class="previa-trilha">
-                                <div class="faixa-almoco" aria-hidden="true"><span>Almoço · 12:00–14:00</span></div>
-                                <a class="previa-bloco status-agendado" href="#acesso"
-                                   style="top: 60px; height: 30px"
-                                   aria-label="Carla, 08:00, João Prado, corte masculino, agendado">
+                        <div class="timeline-linha">
+                            <div class="timeline-profissional">Carla</div>
+                            <div class="timeline-faixa">
+                                <div class="timeline-almoco" style="left: 600px; width: 240px;" aria-hidden="true"></div>
+                                <a class="bloco status-agendado" href="#acesso" style="left: 120px; width: 60px; top: 8px; bottom: 8px; right: auto;" aria-label="Carla, 08:00, João Prado, corte masculino, agendado">
                                     <strong>08:00 · João Prado</strong>
-                                    <span>Corte masculino · R$ 70,00</span>
-                                    <span class="previa-status">agendado</span>
+                                    <span>Corte masculino</span>
+                                    <span class="rotulo-status">agendado</span>
                                 </a>
-                                <a class="previa-bloco status-cancelado" href="#acesso"
-                                   style="top: 420px; height: 60px"
-                                   aria-label="Carla, 14:00, Beatriz, corte feminino, cancelado">
+                                <a class="bloco status-cancelado" href="#acesso" style="left: 840px; width: 120px; top: 8px; bottom: 8px; right: auto;" aria-label="Carla, 14:00, Beatriz, corte feminino, cancelado">
                                     <strong>14:00 · Beatriz</strong>
-                                    <span>Corte feminino · R$ 120,00</span>
-                                    <span class="previa-status">cancelado</span>
+                                    <span>Corte feminino</span>
+                                    <span class="rotulo-status">cancelado</span>
                                 </a>
                             </div>
                         </div>
-                        <div class="previa-coluna">
-                            <h3>Juliana</h3>
-                            <div class="previa-trilha">
-                                <div class="faixa-almoco" aria-hidden="true"><span>Almoço · 12:00–14:00</span></div>
-                                <a class="previa-bloco status-agendado" href="#acesso"
-                                   style="top: 180px; height: 60px"
-                                   aria-label="Juliana, 10:00, Paulo Rocha, corte feminino, agendado">
+                        <div class="timeline-linha">
+                            <div class="timeline-profissional">Juliana</div>
+                            <div class="timeline-faixa">
+                                <div class="timeline-almoco" style="left: 600px; width: 240px;" aria-hidden="true"></div>
+                                <a class="bloco status-agendado" href="#acesso" style="left: 360px; width: 120px; top: 8px; bottom: 8px; right: auto;" aria-label="Juliana, 10:00, Paulo Rocha, corte feminino, agendado">
                                     <strong>10:00 · Paulo Rocha</strong>
-                                    <span>Corte feminino · R$ 120,00</span>
-                                    <span class="previa-status">agendado</span>
+                                    <span>Corte feminino</span>
+                                    <span class="rotulo-status">agendado</span>
                                 </a>
-                                <a class="previa-bloco status-realizado" href="#acesso"
-                                   style="top: 540px; height: 30px"
-                                   aria-label="Juliana, 16:00, Maria Silva, corte masculino, realizado">
+                                <a class="bloco status-realizado" href="#acesso" style="left: 1080px; width: 60px; top: 8px; bottom: 8px; right: auto;" aria-label="Juliana, 16:00, Maria Silva, corte masculino, realizado">
                                     <strong>16:00 · Maria Silva</strong>
-                                    <span>Corte masculino · R$ 70,00</span>
-                                    <span class="previa-status">realizado</span>
+                                    <span>Corte masculino</span>
+                                    <span class="rotulo-status">realizado</span>
                                 </a>
                             </div>
                         </div>
