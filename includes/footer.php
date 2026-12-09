@@ -2,7 +2,7 @@
 
     <footer class="rodape no-print">
         <div class="container rodape-interno">
-            <p>© 2026 AgendaSalão · Protótipo com dados fictícios.</p>
+            <p>© 2026 AgendaSalão · Agenda de atendimentos.</p>
             <nav aria-label="Links do rodapé">
                 <a href="index.php#recursos">Recursos</a>
                 <a href="index.php#como-funciona">Como funciona</a>

@@ -1,11 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/funcoes.php';
 require_once __DIR__ . '/includes/auth.php';
-require_once __DIR__ . '/includes/agenda_prototipo.php';
+require_once __DIR__ . '/includes/consultas.php';
 
-$data = normalizar_data_prototipo(isset($_GET['data']) ? $_GET['data'] : data_referencia_prototipo());
-$data_anterior = deslocar_data_prototipo($data, -1);
-$data_posterior = deslocar_data_prototipo($data, 1);
+$data = normalizar_data(isset($_GET['data']) ? $_GET['data'] : data_referencia());
+$data_anterior = deslocar_data($data, -1);
+$data_posterior = deslocar_data($data, 1);
 $data_link = urlencode($data);
 
 // Modo visitante: consulta de horários sem cadastro (sem botão de agendar).
@@ -18,11 +17,17 @@ if (!$visitante) {
 }
 
 $cliente = $visitante ? null : cliente_logado();
-
 $sufixo = $visitante ? '&visitante=1' : '';
 
-$profissionais = profissionais_prototipo();
-$agendamentos = agendamentos_prototipo($data);
+$profissionais = profissionais_do_dia($data);
+$agendamentos = agendamentos_do_dia($data);
+
+$ids_visiveis = array();
+if (!$visitante) {
+    foreach (clientes_visiveis_ids($cliente['id']) as $id_visivel) {
+        $ids_visiveis[$id_visivel] = true;
+    }
+}
 
 $titulo_pagina = 'Minha agenda — AgendaSalão';
 $menu_tipo = 'cliente';
@@ -54,11 +59,13 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
             </div>
         <?php else: ?>
+            <?php if (isset($_GET['agendado']) && $_GET['agendado'] === '1'): ?>
+                <div class="mensagem-sucesso" role="status">
+                    <p>Agendamento registrado com sucesso. Seu atendimento aparece na agenda.</p>
+                </div>
+            <?php endif; ?>
             <div class="mensagem-sucesso" role="status">
-                <?php if (isset($_GET['agendado']) && $_GET['agendado'] === '1'): ?>
-                    <p>Agendamento registrado no protótipo. Seu atendimento aparecerá na agenda.</p>
-                <?php endif; ?>
-                <p>Você está agendando como <strong><?php echo e($cliente['nome']); ?></strong><?php if ($cliente['telefone'] !== ''): ?> · <?php echo e($cliente['telefone']); ?><?php endif; ?>.</p>
+                <p>Você está agendando como <strong><?php echo e($cliente['nome']); ?></strong><?php if ($cliente['telefone'] !== ''): ?> · <?php echo e(formatar_telefone($cliente['telefone'])); ?><?php endif; ?>.</p>
             </div>
         <?php endif; ?>
 
@@ -76,7 +83,7 @@ require_once __DIR__ . '/includes/header.php';
             </form>
             <div class="controles-linha">
                 <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?data=<?php echo e($data_anterior); ?><?php echo e($sufixo); ?>">Dia anterior</a>
-                <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?data=<?php echo e(data_referencia_prototipo()); ?><?php echo e($sufixo); ?>">Hoje</a>
+                <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?data=<?php echo e(data_referencia()); ?><?php echo e($sufixo); ?>">Hoje</a>
                 <a class="btn btn-secundario btn-pequeno" href="agenda_cliente.php?data=<?php echo e($data_posterior); ?><?php echo e($sufixo); ?>">Próximo dia</a>
             </div>
         </div>
@@ -98,7 +105,7 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
                 <div class="horarios-profissionais">
                     <?php foreach ($profissionais as $profissional): ?>
-                        <?php $livres = horarios_livres_prototipo($agendamentos, $profissional['id']); ?>
+                        <?php $livres = horarios_livres($agendamentos, $profissional['id'], 60); ?>
                         <div class="horarios-profissional">
                             <h3><?php echo e($profissional['nome']); ?></h3>
                             <ul class="lista-horarios">
@@ -151,22 +158,24 @@ require_once __DIR__ . '/includes/header.php';
                                     $topo = posicao_na_grade($agendamento['hora_inicio']);
                                     $altura = (int) $agendamento['duracao_min'];
                                     $fim = minutos_para_hora(hora_para_minutos($agendamento['hora_inicio']) + $altura);
-                                    $visivel = !$visitante && $agendamento['proprio'];
+                                    $proprio = !$visitante
+                                        && $agendamento['cliente_id'] !== null
+                                        && isset($ids_visiveis[(int) $agendamento['cliente_id']]);
                                     ?>
-                                    <?php if ($visivel): ?>
+                                    <?php if ($proprio): ?>
                                         <div class="bloco status-<?php echo e($agendamento['status']); ?>"
                                              style="top: <?php echo (int) $topo; ?>px; height: <?php echo (int) $altura; ?>px"
-                                             aria-label="Seu atendimento: <?php echo e($agendamento['hora_inicio']); ?> às <?php echo e($fim); ?>, <?php echo e($agendamento['servico']); ?>, <?php echo e($agendamento['status']); ?>">
-                                            <strong><?php echo e($agendamento['hora_inicio'] . ' · ' . $agendamento['cliente']); ?></strong>
-                                            <span><?php echo e($agendamento['servico'] . ' · R$ ' . number_format((float) $agendamento['valor'], 2, ',', '.')); ?></span>
+                                             aria-label="Seu atendimento: <?php echo e(substr($agendamento['hora_inicio'], 0, 5)); ?> às <?php echo e($fim); ?>, <?php echo e($agendamento['servico_nome']); ?>, <?php echo e($agendamento['status']); ?>">
+                                            <strong><?php echo e(substr($agendamento['hora_inicio'], 0, 5) . ' · ' . $agendamento['cliente_nome']); ?></strong>
+                                            <span><?php echo e($agendamento['servico_nome'] . ' · R$ ' . number_format((float) $agendamento['valor'], 2, ',', '.')); ?></span>
                                             <span class="rotulo-status">seu agendamento · <?php echo e($agendamento['status']); ?></span>
                                         </div>
                                     <?php else: ?>
                                         <div class="bloco bloco-ocupado"
                                              style="top: <?php echo (int) $topo; ?>px; height: <?php echo (int) $altura; ?>px"
-                                             aria-label="Horário ocupado das <?php echo e($agendamento['hora_inicio']); ?> às <?php echo e($fim); ?>">
+                                             aria-label="Horário ocupado das <?php echo e(substr($agendamento['hora_inicio'], 0, 5)); ?> às <?php echo e($fim); ?>">
                                             <strong>Ocupado</strong>
-                                            <span><?php echo e($agendamento['hora_inicio'] . '–' . $fim); ?></span>
+                                            <span><?php echo e(substr($agendamento['hora_inicio'], 0, 5) . '–' . $fim); ?></span>
                                         </div>
                                     <?php endif; ?>
                                 <?php endforeach; ?>

@@ -1,4 +1,4 @@
-/* AgendaSalão — ajustes visuais sobre o FlyonUI, conforme DESIGN.md. */
+/* AgendaSalão — estilos base e componentes, sem dependências externas. */
 
 :root {
     --cor-primaria: #5b21b6;
@@ -38,6 +38,23 @@ body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.card {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-box);
+    background-color: var(--cor-superficie);
+}
+
+.card-body {
+    padding: 24px;
 }
 
 :focus-visible {

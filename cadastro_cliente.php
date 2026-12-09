@@ -1,19 +1,24 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/consultas.php';
 
 $erros = array();
 $valores = array(
     'nome' => '',
-    'usuario' => '',
+    'email' => '',
     'telefone' => '',
+    'alergias_restricoes' => '',
+    'observacoes' => '',
 );
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     validar_csrf();
 
     $valores['nome'] = isset($_POST['nome']) ? trim((string) $_POST['nome']) : '';
-    $valores['usuario'] = isset($_POST['usuario']) ? trim((string) $_POST['usuario']) : '';
+    $valores['email'] = isset($_POST['email']) ? trim((string) $_POST['email']) : '';
     $valores['telefone'] = isset($_POST['telefone']) ? trim((string) $_POST['telefone']) : '';
+    $valores['alergias_restricoes'] = isset($_POST['alergias_restricoes']) ? trim((string) $_POST['alergias_restricoes']) : '';
+    $valores['observacoes'] = isset($_POST['observacoes']) ? trim((string) $_POST['observacoes']) : '';
     $senha = isset($_POST['senha']) ? (string) $_POST['senha'] : '';
     $confirmar_senha = isset($_POST['confirmar_senha']) ? (string) $_POST['confirmar_senha'] : '';
 
@@ -21,12 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erros[] = 'Informe o nome completo (mínimo de 3 caracteres).';
     }
 
-    if (!preg_match('/^[A-Za-z0-9.]{3,60}$/', $valores['usuario'])) {
-        $erros[] = 'O usuário deve ter de 3 a 60 caracteres, usando apenas letras, números ou ponto.';
+    if (!filter_var($valores['email'], FILTER_VALIDATE_EMAIL)) {
+        $erros[] = 'Informe um e-mail válido. Ele será o seu login.';
     }
 
-    if (strlen($valores['telefone']) > 30) {
-        $erros[] = 'O telefone deve ter no máximo 30 caracteres.';
+    if (!telefone_valido($valores['telefone'])) {
+        $erros[] = 'Informe um telefone válido com DDD (10 ou 11 dígitos).';
     }
 
     if (strlen($senha) < 8) {
@@ -35,32 +40,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erros[] = 'As senhas não conferem.';
     }
 
+    if (count($erros) === 0 && email_cliente_em_uso($valores['email'])) {
+        $erros[] = 'Já existe um cadastro com esse e-mail. Tente entrar ou use outro e-mail.';
+    }
+
     if (count($erros) === 0) {
         try {
             $pdo = db();
+            $insercao = $pdo->prepare(
+                'INSERT INTO clientes
+                    (nome, email, telefone, senha_hash, alergias_restricoes, observacoes, ativo)
+                 VALUES
+                    (:nome, :email, :telefone, :senha_hash, :alergias_restricoes, :observacoes, 1)'
+            );
+            $insercao->execute(array(
+                ':nome' => $valores['nome'],
+                ':email' => $valores['email'],
+                ':telefone' => normalizar_telefone($valores['telefone']),
+                ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
+                ':alergias_restricoes' => $valores['alergias_restricoes'] !== '' ? $valores['alergias_restricoes'] : null,
+                ':observacoes' => $valores['observacoes'] !== '' ? $valores['observacoes'] : null,
+            ));
 
-            $consulta = $pdo->prepare('SELECT id FROM clientes WHERE usuario = :usuario LIMIT 1');
-            $consulta->execute(array(':usuario' => $valores['usuario']));
-
-            if ($consulta->fetch()) {
-                $erros[] = 'Esse usuário já está em uso. Escolha outro.';
-            } else {
-                $insercao = $pdo->prepare(
-                    'INSERT INTO clientes (nome, usuario, telefone, senha_hash, ativo)
-                     VALUES (:nome, :usuario, :telefone, :senha_hash, 1)'
-                );
-                $insercao->execute(array(
-                    ':nome' => $valores['nome'],
-                    ':usuario' => $valores['usuario'],
-                    ':telefone' => $valores['telefone'] !== '' ? $valores['telefone'] : null,
-                    ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
-                ));
-
-                redirecionar('login_cliente.php?cadastrado=1&usuario=' . urlencode($valores['usuario']));
-            }
+            redirecionar('login_cliente.php?cadastrado=1&identificador=' . urlencode($valores['email']));
         } catch (PDOException $erro) {
             error_log('Falha ao criar cadastro de cliente: ' . $erro->getMessage());
-            $erros[] = 'Não foi possível criar o cadastro. Tente novamente.';
+            $erros[] = 'Não foi possível criar o cadastro. Verifique se o e-mail já está em uso e tente novamente.';
         }
     }
 }
@@ -104,21 +109,32 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-linha">
                     <div class="form-campo">
-                        <label class="label-text" for="campo-usuario-cadastro">Usuário</label>
-                        <input class="input" id="campo-usuario-cadastro" name="usuario" type="text"
-                               value="<?php echo e($valores['usuario']); ?>" autocomplete="username" required
-                               minlength="3" pattern="[A-Za-z0-9.]+"
-                               data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
-                               data-mensagem-padrao="Use apenas letras, números ou ponto."
-                               placeholder="Ex.: maria.silva" aria-describedby="ajuda-usuario-cadastro">
-                        <p class="campo-ajuda" id="ajuda-usuario-cadastro">Use letras, números ou ponto. Esse será seu login.</p>
+                        <label class="label-text" for="campo-email-cadastro">E-mail</label>
+                        <input class="input" id="campo-email-cadastro" name="email" type="email"
+                               value="<?php echo e($valores['email']); ?>" autocomplete="email" required
+                               placeholder="Ex.: maria@exemplo.com" aria-describedby="ajuda-email-cadastro">
+                        <p class="campo-ajuda" id="ajuda-email-cadastro">Esse e-mail será o seu login.</p>
                     </div>
                     <div class="form-campo">
                         <label class="label-text" for="campo-telefone-cadastro">Telefone</label>
                         <input class="input" id="campo-telefone-cadastro" name="telefone" type="tel"
-                               value="<?php echo e($valores['telefone']); ?>" autocomplete="tel"
-                               placeholder="Ex.: (11) 99999-0000">
+                               value="<?php echo e($valores['telefone']); ?>" autocomplete="tel" required
+                               placeholder="Ex.: (11) 99999-0000" aria-describedby="ajuda-telefone-cadastro">
+                        <p class="campo-ajuda" id="ajuda-telefone-cadastro">Telefone com DDD, apenas números ou com máscara.</p>
                     </div>
+                </div>
+
+                <div class="form-campo">
+                    <label class="label-text" for="campo-alergias-cadastro">Alergias ou restrições</label>
+                    <textarea class="input" id="campo-alergias-cadastro" name="alergias_restricoes" rows="2"
+                              placeholder="Ex.: alergia a tintura com amônia"><?php echo e($valores['alergias_restricoes']); ?></textarea>
+                    <p class="campo-ajuda">Essa informação fica visível para a equipe do salão.</p>
+                </div>
+
+                <div class="form-campo">
+                    <label class="label-text" for="campo-observacoes-cadastro">Observações</label>
+                    <textarea class="input" id="campo-observacoes-cadastro" name="observacoes" rows="2"
+                              placeholder="Ex.: prefiro atendimento pela manhã"><?php echo e($valores['observacoes']); ?></textarea>
                 </div>
 
                 <div class="form-linha">

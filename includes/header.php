@@ -14,7 +14,6 @@ $base_publico = (basename($_SERVER['PHP_SELF']) === 'index.php') ? '' : 'index.p
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="AgendaSalão — agenda de atendimentos do salão.">
     <title><?php echo e($titulo_pagina); ?></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.css">
     <link rel="stylesheet" href="assets/css/estilo.css">
 </head>
 <body>

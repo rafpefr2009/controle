@@ -20,7 +20,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <main id="conteudo">
-    <!-- Página de abertura do site. Protótipo visual com dados fictícios. -->
+    <!-- Página de abertura do site. -->
     <section class="hero">
         <div class="container hero-grade">
             <div class="hero-texto">
@@ -236,13 +236,11 @@ require_once __DIR__ . '/includes/header.php';
                         <form id="form-login-cliente" name="form-login-cliente" method="post" action="login_cliente.php" data-validar>
                             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                             <div class="form-campo">
-                                <label class="label-text" for="campo-usuario-cliente">Usuário</label>
-                                <input class="input" id="campo-usuario-cliente" name="usuario" type="text"
-                                       autocomplete="username" required minlength="3" pattern="[A-Za-z0-9.]+"
-                                       data-mensagem-curta="O usuário deve ter ao menos 3 caracteres."
-                                       data-mensagem-padrao="Use apenas letras, números ou ponto."
-                                       placeholder="Ex.: maria.silva" aria-describedby="ajuda-usuario-cliente">
-                                <p class="campo-ajuda" id="ajuda-usuario-cliente">Use o usuário criado no cadastro.</p>
+                                <label class="label-text" for="campo-identificador-cliente">E-mail ou usuário</label>
+                                <input class="input" id="campo-identificador-cliente" name="identificador" type="text"
+                                       autocomplete="username" required
+                                       placeholder="Ex.: maria@exemplo.com" aria-describedby="ajuda-identificador-cliente">
+                                <p class="campo-ajuda" id="ajuda-identificador-cliente">Use o e-mail informado no cadastro.</p>
                             </div>
                             <div class="form-campo">
                                 <label class="label-text" for="campo-senha-cliente">Senha</label>

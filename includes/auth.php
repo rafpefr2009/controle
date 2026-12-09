@@ -112,6 +112,7 @@ function cliente_logado()
     return array(
         'id' => (int) $_SESSION['cliente_id'],
         'nome' => isset($_SESSION['cliente_nome']) ? (string) $_SESSION['cliente_nome'] : '',
+        'email' => isset($_SESSION['cliente_email']) ? (string) $_SESSION['cliente_email'] : '',
         'usuario' => isset($_SESSION['cliente_usuario']) ? (string) $_SESSION['cliente_usuario'] : '',
         'telefone' => isset($_SESSION['cliente_telefone']) ? (string) $_SESSION['cliente_telefone'] : '',
     );
@@ -131,13 +132,13 @@ function exigir_login_cliente()
     }
 }
 
-// Valida usuário e senha do cliente. Retorna true quando a sessão é criada.
-function entrar_cliente($usuario, $senha)
+// Valida e-mail (ou usuário legado) e senha do cliente. Retorna true quando a sessão é criada.
+function entrar_cliente($identificador, $senha)
 {
-    $usuario = trim((string) $usuario);
+    $identificador = trim((string) $identificador);
     $senha = (string) $senha;
 
-    if ($usuario === '' || $senha === '') {
+    if ($identificador === '' || $senha === '') {
         return false;
     }
 
@@ -150,16 +151,22 @@ function entrar_cliente($usuario, $senha)
 
     try {
         $consulta = $pdo->prepare(
-            'SELECT id, nome, usuario, telefone, senha_hash, ativo FROM clientes WHERE usuario = :usuario LIMIT 1'
+            'SELECT id, nome, email, usuario, telefone, senha_hash, ativo
+             FROM clientes
+             WHERE email = :email OR usuario = :usuario
+             LIMIT 1'
         );
-        $consulta->execute(array(':usuario' => $usuario));
+        $consulta->execute(array(
+            ':email' => $identificador,
+            ':usuario' => $identificador,
+        ));
         $registro = $consulta->fetch();
     } catch (PDOException $erro) {
         error_log('Falha ao consultar cliente no login: ' . $erro->getMessage());
         return false;
     }
 
-    if (!$registro || (int) $registro['ativo'] !== 1) {
+    if (!$registro || (int) $registro['ativo'] !== 1 || $registro['senha_hash'] === null) {
         return false;
     }
 
@@ -172,8 +179,9 @@ function entrar_cliente($usuario, $senha)
 
     $_SESSION['cliente_id'] = (int) $registro['id'];
     $_SESSION['cliente_nome'] = (string) $registro['nome'];
-    $_SESSION['cliente_usuario'] = (string) $registro['usuario'];
-    $_SESSION['cliente_telefone'] = (string) $registro['telefone'];
+    $_SESSION['cliente_email'] = (string) ($registro['email'] !== null ? $registro['email'] : '');
+    $_SESSION['cliente_usuario'] = (string) ($registro['usuario'] !== null ? $registro['usuario'] : '');
+    $_SESSION['cliente_telefone'] = (string) ($registro['telefone'] !== null ? $registro['telefone'] : '');
 
     return true;
 }

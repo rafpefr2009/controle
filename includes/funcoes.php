@@ -27,6 +27,51 @@ function formatar_moeda($valor)
     return 'R$ ' . number_format((float) $valor, 2, ',', '.');
 }
 
+// Remove tudo que não for dígito do telefone.
+function normalizar_telefone($telefone)
+{
+    return preg_replace('/\D+/', '', (string) $telefone);
+}
+
+// Telefone brasileiro válido: 10 dígitos (fixo) ou 11 (celular).
+function telefone_valido($telefone)
+{
+    $digitos = normalizar_telefone($telefone);
+    $tamanho = strlen($digitos);
+
+    return $tamanho === 10 || $tamanho === 11;
+}
+
+// Exibe o telefone no formato (11) 99999-0000.
+function formatar_telefone($telefone)
+{
+    $digitos = normalizar_telefone($telefone);
+
+    if (strlen($digitos) === 11) {
+        return '(' . substr($digitos, 0, 2) . ') ' . substr($digitos, 2, 5) . '-' . substr($digitos, 7);
+    }
+
+    if (strlen($digitos) === 10) {
+        return '(' . substr($digitos, 0, 2) . ') ' . substr($digitos, 2, 4) . '-' . substr($digitos, 6);
+    }
+
+    return (string) $telefone;
+}
+
+// Converte um valor digitado (com vírgula ou ponto) para float.
+function valor_para_float($valor)
+{
+    $valor = str_replace(array('R$', ' '), '', (string) $valor);
+
+    if (strpos($valor, ',') !== false) {
+        // Formato brasileiro: 1.234,56 -> 1234.56.
+        $valor = str_replace('.', '', $valor);
+        $valor = str_replace(',', '.', $valor);
+    }
+
+    return (float) $valor;
+}
+
 // Gera (uma vez por sessão) o token CSRF.
 function csrf_token()
 {
