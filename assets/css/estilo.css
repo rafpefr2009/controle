@@ -425,6 +425,62 @@ textarea {
     text-decoration: none;
 }
 
+.bloco-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    min-height: 100%;
+    padding-right: 44px;
+}
+
+.bloco-link:hover,
+.bloco-link:focus-visible {
+    text-decoration: none;
+}
+
+.bloco-acoes {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: inline-flex;
+    gap: 4px;
+    align-items: flex-start;
+}
+
+.bloco-acao-form {
+    margin: 0;
+}
+
+.bloco-acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.bloco-acao:hover,
+.bloco-acao:focus-visible {
+    background-color: #ffffff;
+}
+
+.bloco-acao-perigo {
+    color: #b91c1c;
+}
+
+.bloco-acao svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+
 .previa-bloco strong,
 .previa-bloco span,
 .bloco strong,
@@ -891,11 +947,76 @@ textarea {
 
 .col-acoes {
     text-align: right;
+    white-space: nowrap;
 }
 
 .acoes {
     display: inline-flex;
     gap: 8px;
+    align-items: center;
+}
+
+.btn-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-icone:hover,
+.btn-icone:focus-visible {
+    background-color: var(--cor-fundo);
+    border-color: #9ca3af;
+}
+
+.btn-icone-perigo {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background-color: #fef2f2;
+}
+
+.btn-icone-perigo:hover,
+.btn-icone-perigo:focus-visible {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.btn-icone svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.link-item {
+    color: var(--cor-primaria);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-item:hover,
+.link-item:focus-visible {
+    text-decoration: underline;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .filtros {

@@ -138,14 +138,34 @@ require_once __DIR__ . '/includes/header.php';
                                     $altura = (int) $agendamento['duracao_min'];
                                     $fim = minutos_para_hora(hora_para_minutos($agendamento['hora_inicio']) + $altura);
                                     ?>
-                                    <a class="bloco status-<?php echo e($agendamento['status']); ?>"
-                                       href="agendamento_form.php?id=<?php echo (int) $agendamento['id']; ?>&data=<?php echo e($data_link); ?>"
-                                       style="top: <?php echo (int) $topo; ?>px; height: <?php echo (int) $altura; ?>px"
-                                       aria-label="<?php echo e($profissional['nome'] . ', ' . $agendamento['hora_inicio'] . ' às ' . $fim . ', ' . $agendamento['cliente_nome'] . ', ' . $agendamento['servico_nome'] . ', ' . $agendamento['status']); ?>">
-                                        <strong><?php echo e(substr($agendamento['hora_inicio'], 0, 5) . ' · ' . $agendamento['cliente_nome']); ?></strong>
-                                        <span><?php echo e($agendamento['servico_nome'] . ' · R$ ' . number_format((float) $agendamento['valor'], 2, ',', '.')); ?></span>
-                                        <span class="rotulo-status"><?php echo e($agendamento['status']); ?></span>
-                                    </a>
+                                    <div class="bloco status-<?php echo e($agendamento['status']); ?>"
+                                         style="top: <?php echo (int) $topo; ?>px; height: <?php echo (int) $altura; ?>px">
+                                        <a class="bloco-link"
+                                           href="agendamento_form.php?id=<?php echo (int) $agendamento['id']; ?>&data=<?php echo e($data_link); ?>"
+                                           aria-label="<?php echo e($profissional['nome'] . ', ' . $agendamento['hora_inicio'] . ' às ' . $fim . ', ' . $agendamento['cliente_nome'] . ', ' . $agendamento['servico_nome'] . ', ' . $agendamento['status'] . '. Abrir para editar.'); ?>">
+                                            <strong><?php echo e(substr($agendamento['hora_inicio'], 0, 5) . ' · ' . $agendamento['cliente_nome']); ?></strong>
+                                            <span><?php echo e($agendamento['servico_nome'] . ' · R$ ' . number_format((float) $agendamento['valor'], 2, ',', '.')); ?></span>
+                                            <span class="rotulo-status"><?php echo e($agendamento['status']); ?></span>
+                                        </a>
+                                        <div class="bloco-acoes no-print">
+                                            <a class="bloco-acao" href="agendamento_form.php?id=<?php echo (int) $agendamento['id']; ?>&data=<?php echo e($data_link); ?>" title="Editar" aria-label="Editar agendamento de <?php echo e($agendamento['cliente_nome']); ?>">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 2.33H5v-.92l9.06-9.06.92.92L5.92 19.58zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                                                <span class="sr-only">Editar</span>
+                                            </a>
+                                            <?php if ($agendamento['status'] === 'agendado'): ?>
+                                                <form method="post" action="agendamento_acao.php" class="bloco-acao-form">
+                                                    <?php echo csrf_campo(); ?>
+                                                    <input type="hidden" name="id" value="<?php echo (int) $agendamento['id']; ?>">
+                                                    <input type="hidden" name="acao" value="cancelar">
+                                                    <input type="hidden" name="data" value="<?php echo e($data); ?>">
+                                                    <button class="bloco-acao bloco-acao-perigo" type="submit" title="Cancelar" aria-label="Cancelar agendamento de <?php echo e($agendamento['cliente_nome']); ?>">
+                                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 6.32 12.9L7.1 5.68A7.96 7.96 0 0 1 12 4zm-8 8c0-1.85.63-3.55 1.68-4.9l11.22 11.22A8 8 0 0 1 4 12z"/></svg>
+                                                        <span class="sr-only">Cancelar</span>
+                                                    </button>
+                                                </form>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
                                 <?php endforeach; ?>
                             </div>
                         </div>
