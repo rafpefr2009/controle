@@ -47,10 +47,11 @@ $base_publico = (basename($_SERVER['PHP_SELF']) === 'index.php') ? '' : 'index.p
                 <a class="btn btn-primario btn-pequeno" href="login_cliente.php">Entrar</a>
             <?php elseif ($menu_tipo === 'publico'): ?>
                 <a class="btn btn-primario btn-pequeno" href="<?php echo e($base_publico); ?>#acesso">Entrar</a>
-            <?php elseif ($menu_tipo === 'cliente'): ?>
-                <a class="btn btn-secundario btn-pequeno" href="logout.php">Sair</a>
             <?php else: ?>
-                <a class="btn btn-secundario btn-pequeno" href="logout.php">Sair</a>
+                <form class="sair-form" method="post" action="logout.php">
+                    <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+                    <button class="btn btn-secundario btn-pequeno" type="submit">Sair</button>
+                </form>
             <?php endif; ?>
         </div>
     </header>

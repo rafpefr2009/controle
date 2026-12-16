@@ -642,7 +642,11 @@ controle/
     leva os parâmetros no formulário e devolve ao mesmo agendamento após entrar.
   - **Verificar:** GET/POST preservaram `data=2026-12-20`, `profissional=1` e
     `hora=15:30`; formulário final com a hora preenchida; `php -l` sem erros.
-- [ ] **T12.3 — Logout por POST com CSRF**
+- [x] **T12.3 — Logout por POST com CSRF**
+  - `header.php` troca o link “Sair” por formulário POST com token; `logout.php`
+    valida o CSRF; `.sair-form` mantém o botão alinhado no topo.
+  - **Verificar:** POST válido encerra a sessão e volta ao login; POST sem token
+    retorna 403; `php -l` sem erros.
 - [ ] **T12.4 — Validação de valor com ponto de milhar**
 - [ ] **T12.5 — Limpeza de código morto e limites no cadastro**
 - [ ] **T12.6 — Atualizar checkboxes das fases e a documentação**

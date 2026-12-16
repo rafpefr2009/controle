@@ -109,6 +109,11 @@ textarea {
     min-height: 64px;
 }
 
+.sair-form {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
 .marca {
     display: inline-flex;
     flex: 0 0 auto;
