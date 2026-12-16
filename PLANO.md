@@ -611,8 +611,11 @@ controle/
   - **Verificar:** HTML gerado com 3 colunas e 7 itens, incluindo os 3 status;
     `php -l` sem erros.
 
-- [ ] **T11.4 — Alinhar `posicao_na_grade()` à escala da grade**
-  - A função auxiliar deve usar a mesma escala em px/minuto da timeline.
+- [x] **T11.4 — Alinhar `posicao_na_grade()` à escala da grade**
+  - Constante `PONTOS_POR_MINUTO = 2` em `horarios.php`, usada pela função e
+    pelas três agendas; linha “agora” passou a usar a função e some no almoço.
+  - **Verificar:** 08:00 = 120 px, 14:00 = 840 px; almoço 600–840 px; HTML das
+    duas agendas mantém as mesmas posições; `php -l` sem erros.
 
 - [ ] **T11.5 — Documentar o processo de desenvolvimento**
   - `DOCUMENTACAO.md`: planejamento, referências, decisões, alterações,

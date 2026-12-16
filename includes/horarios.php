@@ -9,6 +9,9 @@ define('HORARIO_INICIO_TARDE', 14 * 60);
 define('HORARIO_FECHAMENTO_TARDE', 20 * 60);
 define('INTERVALO_MINUTOS', 30);
 
+// Escala da timeline horizontal: 2 px para cada minuto de expediente.
+define('PONTOS_POR_MINUTO', 2);
+
 function expediente_texto()
 {
     return '07:00–20:00 · almoço 12:00–14:00';
@@ -94,19 +97,20 @@ function minutos_para_hora($minutos)
     return sprintf('%02d:%02d', intdiv($minutos, 60), $minutos % 60);
 }
 
-// Posição do bloco na grade: manhã, faixa de almoço e tarde (1 px por minuto).
+// Posição do bloco na grade horizontal: manhã, almoço e tarde.
 function posicao_na_grade($hora)
 {
     $minutos = hora_para_minutos($hora);
 
     if ($minutos <= HORARIO_FIM_MANHA) {
-        return max(0, $minutos - HORARIO_ABERTURA_MANHA);
+        return max(0, $minutos - HORARIO_ABERTURA_MANHA) * PONTOS_POR_MINUTO;
     }
 
     $ate_tarde = (HORARIO_FIM_MANHA - HORARIO_ABERTURA_MANHA)
         + (HORARIO_INICIO_TARDE - HORARIO_FIM_MANHA);
 
-    return $ate_tarde + max(0, $minutos - HORARIO_INICIO_TARDE);
+    return $ate_tarde * PONTOS_POR_MINUTO
+        + max(0, $minutos - HORARIO_INICIO_TARDE) * PONTOS_POR_MINUTO;
 }
 
 // Valida início, duração, expediente e almoço. Retorna '' quando está tudo certo.

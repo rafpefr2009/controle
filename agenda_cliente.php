@@ -164,14 +164,14 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="timeline-linha">
                             <div class="timeline-profissional"><?php echo e($profissional['nome']); ?></div>
                             <div class="timeline-faixa">
-                                <div class="timeline-almoco" style="left: <?php echo (int) ((HORARIO_FIM_MANHA - HORARIO_ABERTURA_MANHA) * 2); ?>px; width: <?php echo (int) ((HORARIO_INICIO_TARDE - HORARIO_FIM_MANHA) * 2); ?>px;" aria-hidden="true"></div>
+                                <div class="timeline-almoco" style="left: <?php echo (int) ((HORARIO_FIM_MANHA - HORARIO_ABERTURA_MANHA) * PONTOS_POR_MINUTO); ?>px; width: <?php echo (int) ((HORARIO_INICIO_TARDE - HORARIO_FIM_MANHA) * PONTOS_POR_MINUTO); ?>px;" aria-hidden="true"></div>
                                 <?php foreach ($agendamentos as $agendamento): ?>
                                     <?php if ((int) $agendamento['profissional_id'] !== (int) $profissional['id']) { continue; } ?>
                                     <?php if ($agendamento['status'] === 'cancelado') { continue; } ?>
                                     <?php
                                     $inicio_min = hora_para_minutos($agendamento['hora_inicio']);
-                                    $left = ($inicio_min - HORARIO_ABERTURA_MANHA) * 2;
-                                    $width = (int) $agendamento['duracao_min'] * 2;
+                                    $left = ($inicio_min - HORARIO_ABERTURA_MANHA) * PONTOS_POR_MINUTO;
+                                    $width = (int) $agendamento['duracao_min'] * PONTOS_POR_MINUTO;
                                     $fim = minutos_para_hora($inicio_min + (int) $agendamento['duracao_min']);
                                     $proprio = !$visitante
                                         && $agendamento['cliente_id'] !== null

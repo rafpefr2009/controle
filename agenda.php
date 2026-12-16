@@ -15,7 +15,8 @@ $agora = date('H:i');
 $minutos_agora = hora_para_minutos($agora);
 $mostrar_agora = $hoje
     && $minutos_agora >= HORARIO_ABERTURA_MANHA
-    && $minutos_agora < HORARIO_FECHAMENTO_TARDE;
+    && $minutos_agora < HORARIO_FECHAMENTO_TARDE
+    && !($minutos_agora >= HORARIO_FIM_MANHA && $minutos_agora < HORARIO_INICIO_TARDE);
 $topo_agora = posicao_na_grade($agora);
 
 $titulo_pagina = 'Agenda — AgendaSalão';
@@ -130,16 +131,16 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="timeline-linha">
                             <div class="timeline-profissional"><?php echo e($profissional['nome']); ?></div>
                             <div class="timeline-faixa">
-                                <div class="timeline-almoco" style="left: <?php echo (int) ((HORARIO_FIM_MANHA - HORARIO_ABERTURA_MANHA) * 2); ?>px; width: <?php echo (int) ((HORARIO_INICIO_TARDE - HORARIO_FIM_MANHA) * 2); ?>px;" aria-hidden="true"></div>
+                                <div class="timeline-almoco" style="left: <?php echo (int) ((HORARIO_FIM_MANHA - HORARIO_ABERTURA_MANHA) * PONTOS_POR_MINUTO); ?>px; width: <?php echo (int) ((HORARIO_INICIO_TARDE - HORARIO_FIM_MANHA) * PONTOS_POR_MINUTO); ?>px;" aria-hidden="true"></div>
                                 <?php if ($mostrar_agora): ?>
-                                    <div class="timeline-agora" style="left: <?php echo (int) (($minutos_agora - HORARIO_ABERTURA_MANHA) * 2); ?>px;" aria-hidden="true"></div>
+                                    <div class="timeline-agora" style="left: <?php echo (int) $topo_agora; ?>px;" aria-hidden="true"></div>
                                 <?php endif; ?>
                                 <?php foreach ($agendamentos as $agendamento): ?>
                                     <?php if ((int) $agendamento['profissional_id'] !== (int) $profissional['id']) { continue; } ?>
                                     <?php
                                     $inicio_min = hora_para_minutos($agendamento['hora_inicio']);
-                                    $left = ($inicio_min - HORARIO_ABERTURA_MANHA) * 2;
-                                    $width = (int) $agendamento['duracao_min'] * 2;
+                                    $left = ($inicio_min - HORARIO_ABERTURA_MANHA) * PONTOS_POR_MINUTO;
+                                    $width = (int) $agendamento['duracao_min'] * PONTOS_POR_MINUTO;
                                     $fim = minutos_para_hora($inicio_min + (int) $agendamento['duracao_min']);
                                     ?>
                                     <div class="bloco status-<?php echo e($agendamento['status']); ?><?php echo (int) $agendamento['duracao_min'] <= 30 ? ' bloco-curto' : ''; ?>"
