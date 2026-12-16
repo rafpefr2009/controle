@@ -216,3 +216,31 @@ mantendo o mesmo padrão das mudanças §3.1 e §3.2.
 ---
 
 ## 5. Dependências entre funcionalidades
+
+---
+
+## 6. Entrega adicional registrada — portfólio digital individual (16/12/2026)
+
+> Solicitação explícita do responsável, para a disciplina Projeto Integrador II.
+> **Não altera** as funcionalidades F1–F5 do AgendaSalão nem suas regras: é um
+> segundo produto, separado, com outro objetivo.
+
+**Produto:** portfólio digital individual de **Rafael Pegrucci** — apresentação
+profissional com identidade, habilidades, projetos, formação e contato.
+
+**Relação com o AgendaSalão:** o sistema continua intacto na raiz do repositório.
+O portfólio usa o AgendaSalão como **um projeto em destaque** (case study com
+problema, solução, tecnologias, decisões e link do código).
+
+**Restrições desta entrega:**
+- pasta isolada `portfolio/`; nada do MVP é modificado para atendê-la;
+- HTML5, CSS3 e JavaScript puro, **sem frameworks, CDNs ou dependências**;
+- site estático, publicável no **GitHub Pages** (PHP/MySQL não rodam no Pages);
+- trabalho individual: não há divisão entre integrantes;
+- seções: início, sobre, habilidades, projeto (AgendaSalão), formação e contato;
+- a 1ª entrega da disciplina pede protótipo no Figma: como não há arquivo
+  `.fig`, o repositório fornece um **kit** (SVGs, capturas e roteiro de cliques)
+  para importar no Figma com conta gratuita.
+
+**Fora do escopo do portfólio:** login, banco de dados, CMS, formulário que envia
+dados, animações dependentes de bibliotecas e quaisquer funcionalidades F1–F5.

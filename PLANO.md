@@ -674,6 +674,31 @@ controle/
 
 ---
 
+## 10.6 Fase 13 — Portfólio digital individual (16/12/2026)
+
+> Nova entrega registrada em `PRODUCT.md` §6. Projeto separado, estático, na
+> pasta `portfolio/`; o MVP F1–F5 permanece intocado.
+
+- [x] **T13.1 — Registrar a mudança de escopo**
+  - `PRODUCT.md` §6 define autor, objetivo, seções, restrições e relação com o
+    AgendaSalão; esta fase é adicionada ao `PLANO.md`.
+  - **Verificar:** leitura do §6 sem alteração nas regras F1–F5.
+
+- [ ] **T13.2 — Criar a página estática do portfólio**
+  - `portfolio/index.html`, `css/estilo.css`, `js/app.js` e assets locais.
+  - **Verificar:** abrir `http://localhost/controle/portfolio/`; seções e links
+    funcionando; sem dependências externas; responsivo.
+
+- [ ] **T13.3 — Preparar o kit para o protótipo no Figma**
+  - Telas em SVG, capturas do site e roteiro de navegação para importar no Figma.
+  - **Verificar:** arquivos presentes e roteiro com frames/interações.
+
+- [ ] **T13.4 — Documentar e verificar a entrega**
+  - README do portfólio, `DOCUMENTACAO.md`, link no README raiz e checagem final.
+  - **Verificar:** `git status` limpo após o commit e páginas respondendo 200.
+
+---
+
 ## 11. Critério de pronto (resumo)
 
 - [x] F1 a F5 com todos os critérios de aceitação verificados.
