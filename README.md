@@ -52,6 +52,7 @@ AgendaSalão como único projeto em destaque. Abra
 
 - Como editar, publicar no GitHub Pages e conferir:
   [`portfolio/README.md`](portfolio/README.md).
+- Cópia pronta para o Pages: `docs/` (usar branch `main`, pasta `/docs`).
 - Kit para montar o protótipo no Figma (sem arquivo `.fig`):
   [`portfolio/figma-kit/README.md`](portfolio/figma-kit/README.md).
 

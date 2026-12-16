@@ -60,25 +60,25 @@ Confira ainda:
 O GitHub Pages serve apenas arquivos estáticos — não executa PHP. Por isso,
 publique **somente o conteúdo de `portfolio/`**, nunca a raiz do repositório.
 
-### Opção simples: pasta `docs/`
+### Opção simples: pasta `docs/` (já preparada)
 
-1. Na raiz do repositório, copie os arquivos do site para `docs/`:
+A raiz do repositório já contém `docs/`, com `index.html`, `css/`, `js/` e
+`assets/` copiados de `portfolio/`. O kit `figma-kit/` não entra no Pages.
 
-   ```powershell
-   New-Item -ItemType Directory -Force docs
-   Copy-Item portfolio\index.html docs\
-   Copy-Item portfolio\css docs\ -Recurse -Force
-   Copy-Item portfolio\js docs\ -Recurse -Force
-   Copy-Item portfolio\assets docs\ -Recurse -Force
-   ```
+1. No GitHub, abra **Settings → Pages**.
+2. Em **Build and deployment**, escolha **Deploy from a branch**.
+3. Selecione o branch `main` e a pasta `/docs`; clique em **Save**.
+4. O site ficará em `https://rafpefr2009.github.io/controle/`.
 
-2. No GitHub, abra **Settings → Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**.
-4. Selecione o branch `main` e a pasta `/docs`; clique em **Save**.
-5. O site ficará em `https://rafpefr2009.github.io/controle/`.
+Sempre que mudar `portfolio/`, repita a cópia abaixo e faça commit de `docs/`
+para atualizar o site publicado:
 
-Sempre que mudar `portfolio/`, repita a cópia e faça commit de `docs/` para
-atualizar o site publicado. O kit `figma-kit/` não precisa entrar no Pages.
+```powershell
+Copy-Item portfolio\index.html docs\index.html -Force
+Copy-Item portfolio\css docs\css -Recurse -Force
+Copy-Item portfolio\js docs\js -Recurse -Force
+Copy-Item portfolio\assets docs\assets -Recurse -Force
+```
 
 ### Alternativa sem duplicar arquivos
 
