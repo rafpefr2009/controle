@@ -178,7 +178,7 @@ require_once __DIR__ . '/includes/header.php';
                                         && isset($ids_visiveis[(int) $agendamento['cliente_id']]);
                                     ?>
                                     <?php if ($proprio): ?>
-                                        <div class="bloco status-<?php echo e($agendamento['status']); ?>"
+                                        <div class="bloco status-<?php echo e($agendamento['status']); ?><?php echo (int) $agendamento['duracao_min'] <= 30 ? ' bloco-curto' : ''; ?>"
                                              style="left: <?php echo (int) $left; ?>px; width: <?php echo (int) $width; ?>px;">
                                             <a class="bloco-link"
                                                href="agendamento_cliente.php?id=<?php echo (int) $agendamento['id']; ?>&data=<?php echo e($data_link); ?>"
@@ -207,7 +207,7 @@ require_once __DIR__ . '/includes/header.php';
                                             <?php endif; ?>
                                         </div>
                                     <?php else: ?>
-                                        <div class="bloco bloco-ocupado"
+                                        <div class="bloco bloco-ocupado<?php echo (int) $agendamento['duracao_min'] <= 30 ? ' bloco-curto' : ''; ?>"
                                              style="left: <?php echo (int) $left; ?>px; width: <?php echo (int) $width; ?>px;"
                                              aria-label="Horário ocupado das <?php echo e(substr($agendamento['hora_inicio'], 0, 5)); ?> às <?php echo e($fim); ?>">
                                             <strong>Ocupado</strong>

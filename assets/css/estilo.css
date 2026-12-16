@@ -516,6 +516,38 @@ textarea {
     right: 6px;
 }
 
+/* Blocos curtos (30 min) têm pouco espaço: ações na base e texto compacto. */
+.timeline-faixa .bloco-curto {
+    padding: 3px 4px;
+    font-size: 0.625rem;
+}
+
+.timeline-faixa .bloco-curto .bloco-link {
+    padding-right: 6px;
+    padding-bottom: 20px;
+}
+
+.timeline-faixa .bloco-curto .bloco-acoes {
+    top: auto;
+    right: 4px;
+    bottom: 3px;
+    gap: 3px;
+}
+
+.timeline-faixa .bloco-curto .bloco-acao {
+    width: 18px;
+    height: 18px;
+}
+
+.timeline-faixa .bloco-curto .bloco-acao svg {
+    width: 11px;
+    height: 11px;
+}
+
+.timeline-faixa .bloco-curto .rotulo-status {
+    font-size: 0.5625rem;
+}
+
 /* Almoço: 12:00–14:00 (300px a 420px na grade). */
 .faixa-almoco {
     position: absolute;

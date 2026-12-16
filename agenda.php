@@ -142,7 +142,7 @@ require_once __DIR__ . '/includes/header.php';
                                     $width = (int) $agendamento['duracao_min'] * 2;
                                     $fim = minutos_para_hora($inicio_min + (int) $agendamento['duracao_min']);
                                     ?>
-                                    <div class="bloco status-<?php echo e($agendamento['status']); ?>"
+                                    <div class="bloco status-<?php echo e($agendamento['status']); ?><?php echo (int) $agendamento['duracao_min'] <= 30 ? ' bloco-curto' : ''; ?>"
                                          style="left: <?php echo (int) $left; ?>px; width: <?php echo (int) $width; ?>px;">
                                         <a class="bloco-link"
                                            href="agendamento_form.php?id=<?php echo (int) $agendamento['id']; ?>&data=<?php echo e($data_link); ?>"

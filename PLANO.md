@@ -598,8 +598,11 @@ controle/
   - **Verificar:** editar agendamento de um dependente logado como responsável;
     cliente_id/nome/telefone permanecem os do titular e só o horário muda.
 
-- [ ] **T11.2 — Evitar sobreposição das ações em blocos curtos**
-  - Ícones de editar/cancelar não podem cobrir o texto em blocos de 30 min.
+- [x] **T11.2 — Evitar sobreposição das ações em blocos curtos**
+  - Blocos de até 30 min recebem `bloco-curto`: ações na base, ícones menores e
+    texto compacto em `agenda.php`, `agenda_cliente.php` e `estilo.css`.
+  - **Verificar:** 4 blocos curtos renderizados em 09/12/2026 com a classe
+    aplicada nas duas agendas; `php -l` sem erros.
 
 - [ ] **T11.3 — Ajustar a impressão da timeline horizontal**
   - A agenda impressa via `window.print()` precisa manter as 3 colunas e os
