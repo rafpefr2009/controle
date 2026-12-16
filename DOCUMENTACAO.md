@@ -31,6 +31,9 @@ O projeto foi conduzido em camadas, sempre com documentação antes de código:
    futuras e catálogo ampliado) e como uma fase nova no `PLANO.md`.
 7. **Revisão final** — Fase 11 do `PLANO.md`: correções surgidas da auditoria
    final, uma por vez, cada uma com verificação própria e commit separado.
+8. **Acabamentos** — Fase 12 do `PLANO.md`: pedido explícito do responsável
+   (data sempre atual, retorno ao horário escolhido e demais sugestões), também
+   executado um item por vez, com teste e commit separados.
 
 ### Rotina adotada por tarefa
 
@@ -136,6 +139,21 @@ ler PRODUCT/PLANO/AGENTS → implementar só o necessário → verificar
 | `4d975c1` | `agenda.php`, `estilo.css`, `PLANO.md` | Tabela `.agenda-impressao` para PDF, com 3 colunas de profissionais e rótulos de status; timeline escondida na impressão. | HTML com 3 colunas, 7 itens e os 3 status; `php -l` OK. |
 | `3d47e5d` | `horarios.php`, `agenda.php`, `agenda_cliente.php`, `PLANO.md` | Constante `PONTOS_POR_MINUTO = 2`; `posicao_na_grade()` passou a ser usada pela linha "agora" (que some no almoço). | 08:00 = 120 px, 14:00 = 840 px, almoço 600–840 px; posições no HTML inalteradas; `php -l` OK. |
 
+### Acabamentos pedidos pelo responsável — Fase 12 (16/12/2026)
+
+| Commit | Arquivos | Alteração | Verificação |
+|---|---|---|---|
+| `205917c` | `index.php`, `horarios.php`, `PLANO.md` | Prévia da abertura com `data_extenso(data_referencia())`, sem locale e sem data fixa. | HTML mostrou “quarta-feira, 16 de dezembro de 2026”; `php -l` OK. |
+| `6b1a350` | `agendamento_cliente.php`, `login_cliente.php`, `PLANO.md` | Visitante leva data, profissional e hora ao login; campos ocultos preservam a escolha no POST e o retorno abre o agendamento preenchido. | GET e POST preservaram `data=2026-12-20`, `profissional=1`, `hora=15:30`; `php -l` OK. |
+| `0efce6f` | `header.php`, `logout.php`, `estilo.css`, `PLANO.md` | “Sair” virou formulário POST com CSRF; `.sair-form` mantém o botão alinhado. | POST válido encerrou a sessão; POST sem token retornou 403; `php -l` OK. |
+| `9598e3c` | `funcoes.php`, `servico_form.php`, `agendamento_form.php`, `PLANO.md` | `valor_valido()` aceita `1.234,56`, `1234.56` e `R$ 1.234,56`, convertidos por `valor_para_float()`. | Teste direto das funções com valores válidos e inválidos; `php -l` OK. |
+| `28a0ed1` | `consultas.php`, `cadastro_cliente.php`, `estilo.css`, `agenda_prototipo.php`, `PLANO.md` | Remoção de funções e CSS sem uso; legado sinalizado; limites e validação no servidor para nome, e-mail, telefone e textos do cadastro. | grep sem definições/chamadas removidas; POSTs com 121 e 1001 caracteres rejeitados; nenhum cliente de teste gravado; `php -l` OK. |
+
+O commit de documentação correspondente marca as tarefas T12.1–T12.6, atualiza
+os checkboxes das fases F1–F5 e o "Critério de pronto" no `PLANO.md`, e registra
+aqui esta rodada. A tag `v1.0.0` (T7.4) segue **pendente**: `git tag` está vazio
+e criar tag é decisão do responsável, não foi feito automaticamente.
+
 ### Entregas anteriores (resumo)
 
 | Período | Commits | Entrega |
@@ -205,6 +223,8 @@ de arquivo/camada** e executado em sequência, uma tarefa do `PLANO.md` por vez.
 16/12  Timeline horizontal com 3 profissionais e ações nos blocos
        + correção do layout do formulário do cliente
        + 4 correções finais: titular, blocos curtos, PDF e escala da grade
+       + Fase 12: data dinâmica, retorno ao horário, logout POST, valor com
+         milhar, limpeza de código morto e limites no cadastro
 ```
 
 As mudanças de escopo seguiram sempre o mesmo padrão: **registrar em
@@ -212,10 +232,12 @@ As mudanças de escopo seguiram sempre o mesmo padrão: **registrar em
 conflito foi relaxada para "fazer o código passar": a comparação inclusiva
 (intervalos que encostam) permanece intacta, conforme `AGENTS.md` §7.
 
-O projeto hoje atende F1–F5 e as fases 8–11 do `PLANO.md`, com persistência em
-MySQL e acesso do cliente. Os itens da lista "funcionalidades futuras" de
-`PRODUCT.md` (CRUD de profissionais, notificações, relatórios, perfis reais,
-multi-unidade etc.) continuam fora do escopo.
+O projeto hoje atende F1–F5 e as fases 8–12 do `PLANO.md`, com persistência em
+MySQL e acesso do cliente. Todos os checkboxes das tarefas implementadas e do
+"Critério de pronto" estão marcados; a única pendência registrada é a tag
+`v1.0.0` (T7.4). Os itens da lista "funcionalidades futuras" de `PRODUCT.md`
+(CRUD de profissionais, notificações, relatórios, perfis reais, multi-unidade
+etc.) continuam fora do escopo.
 
 ---
 
@@ -235,7 +257,9 @@ git log --oneline -10
 
 Resultado: `php -l` sem erros, nenhum `var_dump`/`print_r`/`die` de depuração,
 nenhum segredo versionado (`includes/config.php` ignorado pelo Git) e working
-tree limpo após os commits da rodada final.
+tree limpo após os commits das duas rodadas de 16/12. Também foi feito grep por
+funções e classes CSS removidas (sem ocorrências) e pelos testes HTTP descritos
+na tabela da Fase 12.
 
 Roteiros manuais recomendados antes de publicar: F1 (login/logout/voltar), F2
 (CRUD de serviços), F3 (matriz de conflito), F4 (3 colunas e posições), F5

@@ -79,29 +79,29 @@ controle/
 
 ## 3. Fase 0 — Preparação do ambiente
 
-- [ ] **T0.1 — Criar `.gitignore`**
+- [x] **T0.1 — Criar `.gitignore`**
   - Conteúdo mínimo: `includes/config.php`, `.env`, `*.log`, `Thumbs.db`,
     `.DS_Store`.
   - **Verificar:** `git status` não lista `includes/config.php`;
     `git check-ignore -v includes/config.php` mostra a regra aplicada.
 
-- [ ] **T0.2 — Criar `README.md` inicial**
+- [x] **T0.2 — Criar `README.md` inicial**
   - Explicar requisitos (XAMPP com PHP 8 e MySQL), como clonar, onde colocar a
     pasta e como importar os SQLs.
   - **Verificar:** outra pessoa consegue ler e saber o que instalar.
 
-- [ ] **T0.3 — Criar `includes/config.example.php` e `includes/config.php`**
+- [x] **T0.3 — Criar `includes/config.example.php` e `includes/config.php`**
   - `config.example.php` (versionado) com placeholders:
     host `localhost`, banco `agenda_salao`, usuário `root`, senha vazia.
   - `config.php` (ignorado) com os valores locais reais.
   - **Verificar:** `git status` mostra o example, mas não o `config.php`.
 
-- [ ] **T0.4 — Criar o banco de dados**
+- [x] **T0.4 — Criar o banco de dados**
   - No phpMyAdmin ou MySQL: `agenda_salao`, charset `utf8mb4`,
     collation `utf8mb4_unicode_ci`.
   - **Verificar:** `SHOW DATABASES LIKE 'agenda_salao';` retorna 1 linha.
 
-- [ ] **T0.5 — Fixar o fuso horário**
+- [x] **T0.5 — Fixar o fuso horário**
   - Definir `date_default_timezone_set('America/Sao_Paulo');` em um único
     lugar (sugestão: `includes/config.php` ou `includes/db.php`).
   - **Verificar:** `php -r "require 'includes/config.php'; echo date('Y-m-d H:i');"`
@@ -111,7 +111,7 @@ controle/
 
 ## 4. Fase 1 — Base técnica e banco
 
-- [ ] **T1.1 — Escrever `sql/schema.sql`**
+- [x] **T1.1 — Escrever `sql/schema.sql`**
   - Tabelas (InnoDB, utf8mb4):
     - `usuarios`: `id`, `nome`, `usuario` (único), `senha_hash`, `ativo`,
       `criado_em`.
@@ -128,7 +128,7 @@ controle/
   - **Verificar:** importar em banco vazio sem erro; `SHOW TABLES;` lista as
     4 tabelas; `DESCRIBE agendamentos;` mostra as colunas.
 
-- [ ] **T1.2 — Escrever `sql/seed.sql`**
+- [x] **T1.2 — Escrever `sql/seed.sql`**
   - 3 profissionais ativos (ex.: Ana, Carla, Juliana).
   - 2 usuárias de recepção com senha **hasheada**. Gerar o hash com:
     `php -r "echo password_hash('senha123', PASSWORD_DEFAULT), PHP_EOL;"`
@@ -137,13 +137,13 @@ controle/
   - **Verificar:** `SELECT COUNT(*) FROM profissionais;` = 3;
     `SELECT COUNT(*) FROM usuarios;` = 2; `SELECT COUNT(*) FROM servicos;` = 3.
 
-- [ ] **T1.3 — Importar schema e seed**
+- [x] **T1.3 — Importar schema e seed**
   - Importar `schema.sql` e depois `seed.sql` pelo phpMyAdmin (ou linha de
     comando).
   - **Verificar:** as consultas da T1.2 retornam os valores esperados e não há
     erro de chave estrangeira.
 
-- [ ] **T1.4 — Criar `includes/db.php`**
+- [x] **T1.4 — Criar `includes/db.php`**
   - Função `db(): PDO` que abre a conexão uma única vez (variável estática),
     lendo `config.php`.
   - Configurar `ERRMODE_EXCEPTION`, `FETCH_ASSOC`,
@@ -152,7 +152,7 @@ controle/
     `php -r "require 'includes/db.php'; var_dump(db()->query('SELECT 1')->fetchColumn());"`
     imprime `string(1) "1"` (ou `int(1) 1`).
 
-- [ ] **T1.5 — Criar `includes/funcoes.php` (parte 1)**
+- [x] **T1.5 — Criar `includes/funcoes.php` (parte 1)**
   - `e($texto)`: `htmlspecialchars` com `ENT_QUOTES` e UTF-8.
   - `redirecionar($url)`: `header('Location: ...')` + `exit`.
   - `formatar_data($data)`: `Y-m-d` → `d/m/Y`.
@@ -160,21 +160,21 @@ controle/
   - **Verificar:** `php -l includes/funcoes.php` sem erros;
     `e('<b>oi</b>')` retorna o texto escapado.
 
-- [ ] **T1.6 — Criar `includes/funcoes.php` (parte 2 — CSRF)**
+- [x] **T1.6 — Criar `includes/funcoes.php` (parte 2 — CSRF)**
   - `csrf_token()`: gera e guarda o token na sessão.
   - `csrf_campo()`: devolve o `<input type="hidden">`.
   - `validar_csrf()`: compara com `hash_equals` e encerra com erro se inválido.
   - **Verificar:** chamar `csrf_token()` duas vezes no mesmo request devolve o
     mesmo valor; token errado é rejeitado.
 
-- [ ] **T1.7 — Criar `includes/header.php` e `includes/footer.php`**
+- [x] **T1.7 — Criar `includes/header.php` e `includes/footer.php`**
   - Header: `<!DOCTYPE html>`, `<meta charset="utf-8">`, link do CSS, menu com
     Agenda / Serviços / Histórico / Sair (menu com classe `no-print`).
   - Footer: fecha `main`, inclui `app.js`, fecha `body` e `html`.
   - **Verificar:** criar uma página temporária `teste_layout.php` que inclui os
     dois arquivos, abrir no navegador e depois **apagar** a página.
 
-- [ ] **T1.8 — Criar `assets/css/estilo.css` (base) e `assets/js/app.js` vazio**
+- [x] **T1.8 — Criar `assets/css/estilo.css` (base) e `assets/js/app.js` vazio**
   - Reset simples, layout centralizado, menu, formulários, botões, tabelas e
     classes de status (`status-agendado`, `status-realizado`,
     `status-cancelado`).
@@ -187,7 +187,7 @@ controle/
 
 ## 5. Fase 2 — F1: Autenticação
 
-- [ ] **T2.1 — Criar `includes/auth.php`**
+- [x] **T2.1 — Criar `includes/auth.php`**
   - `iniciar_sessao()`: `session_start()` com cookie `httponly`.
   - `usuario_logado()`: retorna o usuário da sessão ou `null`.
   - `exigir_login()`: se não houver usuário, redireciona para `login.php`;
@@ -197,27 +197,27 @@ controle/
   - `sair()`: limpa `$_SESSION`, expira o cookie e chama `session_destroy()`.
   - **Verificar:** `php -l includes/auth.php` sem erros.
 
-- [ ] **T2.2 — Criar `login.php` (formulário)**
+- [x] **T2.2 — Criar `login.php` (formulário)**
   - Campos `usuario` e `senha`, botão Entrar, token CSRF, link do CSS.
   - **Verificar:** a página abre em `/controle/login.php` sem erro PHP.
 
-- [ ] **T2.3 — Processar o login (POST)**
+- [x] **T2.3 — Processar o login (POST)**
   - Validar campos vazios; chamar `entrar()`; em sucesso redirecionar para
     `agenda.php`; em falha voltar ao formulário com mensagem genérica
     ("Usuário ou senha inválidos").
   - **Verificar:** login correto cria sessão e redireciona; login errado não
     cria sessão.
 
-- [ ] **T2.4 — Exibir mensagem de erro**
+- [x] **T2.4 — Exibir mensagem de erro**
   - Mostrar a mensagem acima do formulário, escapada com `e()`.
   - **Verificar:** senha errada mostra a mensagem; a senha digitada não
     reaparece no HTML.
 
-- [ ] **T2.5 — Criar `logout.php`**
+- [x] **T2.5 — Criar `logout.php`**
   - Chamar `sair()` e redirecionar para `login.php`.
   - **Verificar:** após sair, acessar `agenda.php` direto volta ao login.
 
-- [ ] **T2.6 — Criar `index.php` e as páginas protegidas (placeholders)**
+- [x] **T2.6 — Criar `index.php` e as páginas protegidas (placeholders)**
   - `index.php`: se houver sessão, redireciona para `agenda.php`; senão, para
     `login.php`.
   - `agenda.php`: incluir `auth.php`, chamar `exigir_login()`, exibir
@@ -230,7 +230,7 @@ controle/
     `login.php`; com login, abre a página; abrir `/controle/` sem sessão leva
     ao login.
 
-- [ ] **T2.7 — Rodar o roteiro da F1**
+- [x] **T2.7 — Rodar o roteiro da F1**
   - CA1: acesso direto sem sessão → login.
   - CA2: credenciais corretas → agenda.
   - CA3: credenciais erradas → mensagem e sem sessão.
@@ -242,17 +242,17 @@ controle/
 
 ## 6. Fase 3 — F2: Cadastro de serviços
 
-- [ ] **T3.1 — Listar serviços em `servicos.php`**
+- [x] **T3.1 — Listar serviços em `servicos.php`**
   - Consulta `SELECT` ordenada por nome; tabela com nome, duração, valor,
     status e ações (Editar / Inativar).
   - **Verificar:** os 3 serviços do seed aparecem.
 
-- [ ] **T3.2 — Criar `servico_form.php` (novo serviço)**
+- [x] **T3.2 — Criar `servico_form.php` (novo serviço)**
   - Formulário com nome, duração (min) e valor padrão; token CSRF; botão
     Salvar e link Cancelar.
   - **Verificar:** a página abre e envia o POST para ela mesma.
 
-- [ ] **T3.3 — Validar e gravar serviço**
+- [x] **T3.3 — Validar e gravar serviço**
   - No servidor: nome obrigatório; duração inteira > 0; valor numérico ≥ 0.
   - Em erro, mostrar mensagens e preservar os valores digitados.
   - Em sucesso, `INSERT` com prepared statement e redirecionar para
@@ -260,17 +260,17 @@ controle/
   - **Verificar:** serviço válido aparece na lista e no banco; nome vazio,
     duração 0 e valor negativo são rejeitados.
 
-- [ ] **T3.4 — Editar serviço**
+- [x] **T3.4 — Editar serviço**
   - `servico_form.php?id=...` carrega o registro e, no POST, faz `UPDATE`.
   - **Verificar:** alterar nome/duração/valor reflete na lista e no banco;
     ID inexistente mostra mensagem amigável.
 
-- [ ] **T3.5 — Inativar serviço**
+- [x] **T3.5 — Inativar serviço**
   - Ação via POST com CSRF em `servicos.php`: `UPDATE servicos SET ativo = 0`.
   - **Verificar:** o serviço some da lista de ativos (ou aparece como inativo),
     continua no banco e não é apagado.
 
-- [ ] **T3.6 — Rodar o roteiro da F2**
+- [x] **T3.6 — Rodar o roteiro da F2**
   - CA1: cadastrar com nome, duração e valor.
   - CA2: listar, editar e inativar.
   - CA3: validações no servidor (nome, duração > 0, valor ≥ 0).
@@ -281,7 +281,7 @@ controle/
 
 ## 7. Fase 4 — F3: Agendamentos e conflito de horário
 
-- [ ] **T4.1 — Criar `buscar_conflito()` em `includes/funcoes.php`**
+- [x] **T4.1 — Criar `buscar_conflito()` em `includes/funcoes.php`**
   - Assinatura sugerida:
     `buscar_conflito(PDO $pdo, int $profissional_id, string $data, string $inicio, string $fim, ?int $ignorar_id = null): ?array`
   - Regra do `PRODUCT.md`: conflito quando os intervalos se sobrepõem **ou
@@ -291,7 +291,7 @@ controle/
     (acrescentar `AND id <> :ignorar_id` só quando houver ID).
   - **Verificar:** testar com dados fixos no banco (ver matriz na T4.8).
 
-- [ ] **T4.2 — Criar `horarios_livres()` em `includes/funcoes.php`**
+- [x] **T4.2 — Criar `horarios_livres()` em `includes/funcoes.php`**
   - Expediente fixo: 07:00 às 20:00, almoço de 12:00 às 14:00 (tratado como
     intervalo ocupado), intervalos de 30 min (constantes). Último início pela
     manhã: 11:30, desde que o atendimento caiba antes das 12:00.
@@ -302,19 +302,19 @@ controle/
     ou sobrepõem); 09:00 aparece como livre. Nenhum horário entre 12:00 e 13:30
     aparece; o primeiro da tarde é 14:00; 11:30 só aparece para serviço de 30 min.
 
-- [ ] **T4.3 — Criar `agendamento_form.php` (novo)**
+- [x] **T4.3 — Criar `agendamento_form.php` (novo)**
   - Campos: cliente, telefone, profissional (select de ativos), serviço (select
     de ativos), data, hora de início, duração, valor e observações.
   - Token CSRF e botão Salvar.
   - **Verificar:** o formulário abre com os profissionais e serviços do seed.
 
-- [ ] **T4.4 — Preencher duração e valor ao escolher o serviço**
+- [x] **T4.4 — Preencher duração e valor ao escolher o serviço**
   - No `assets/js/app.js`, ler `data-duracao` e `data-valor` da opção
     selecionada e preencher os campos, que continuam editáveis.
   - **Verificar:** trocar o serviço atualiza os dois campos; editar depois
     mantém o valor digitado.
 
-- [ ] **T4.5 — Salvar agendamento com checagem de conflito**
+- [x] **T4.5 — Salvar agendamento com checagem de conflito**
   - Validar cliente, profissional, serviço, data, hora, duração > 0, valor ≥ 0
     e início/fim dentro de 07:00–12:00 ou 14:00–20:00 (sem atravessar o almoço, mesmo dia).
   - Calcular o fim em PHP; abrir transação; chamar `buscar_conflito()`; se
@@ -323,19 +323,19 @@ controle/
   - **Verificar:** agendamento válido é gravado; conflito não é gravado e
     mostra os horários livres.
 
-- [ ] **T4.6 — Editar agendamento**
+- [x] **T4.6 — Editar agendamento**
   - `agendamento_form.php?id=...` carrega o registro; no POST faz `UPDATE`
     chamando `buscar_conflito(..., $ignorar_id = id)`.
   - **Verificar:** salvar sem mudar o horário funciona (não conflita consigo
     mesmo); mudar para um horário ocupado é bloqueado.
 
-- [ ] **T4.7 — Criar `agendamento_acao.php` (cancelar/realizar)**
+- [x] **T4.7 — Criar `agendamento_acao.php` (cancelar/realizar)**
   - Aceitar somente POST com CSRF e parâmetro `acao` (`cancelar` ou
     `realizar`); atualizar o status e redirecionar para `agenda.php`.
   - **Verificar:** cancelar muda para `cancelado` e não apaga o registro;
     realizar muda para `realizado`.
 
-- [ ] **T4.8 — Rodar o roteiro da F3**
+- [x] **T4.8 — Rodar o roteiro da F3**
   - Preparar: agendamento de Ana em 08:00–09:00.
   - Novo 08:30–09:30 → **conflito**.
   - Novo 09:00–10:00 → **conflito** (encosta).
@@ -351,16 +351,16 @@ controle/
 
 ## 8. Fase 5 — F4: Agenda do dia
 
-- [ ] **T5.1 — Consultar a agenda em `agenda.php`**
+- [x] **T5.1 — Consultar a agenda em `agenda.php`**
   - Ler `?data=YYYY-MM-DD` (padrão: hoje); buscar profissionais ativos e
     agendamentos da data, ordenados por hora.
   - **Verificar:** com dados no banco, a consulta retorna os registros do dia.
 
-- [ ] **T5.2 — Montar as 3 colunas por profissional**
+- [x] **T5.2 — Montar as 3 colunas por profissional**
   - Uma coluna por profissional ativo, com o nome no topo.
   - **Verificar:** o seed gera exatamente 3 colunas.
 
-- [ ] **T5.3 — Posicionar os blocos por horário e duração**
+- [x] **T5.3 — Posicionar os blocos por horário e duração**
   - Coluna com altura fixa de 780 px (300 px de manhã + 120 px de almoço +
     360 px de tarde = 1 px por minuto); faixa de almoço destacada entre 300 e
     420 px; bloco com `top` calculado por `posicao_na_grade()` (que desconta o
@@ -369,21 +369,21 @@ controle/
     `height: 60px`; um às 14:00 começa em `top: 420px`; nenhum bloco invade a
     faixa de almoço.
 
-- [ ] **T5.4 — Diferenciar visualmente os status**
+- [x] **T5.4 — Diferenciar visualmente os status**
   - Classes `status-agendado`, `status-realizado`, `status-cancelado`, com cor
     ou rótulo textual; cancelado com destaque (ex.: riscado/opaco).
   - **Verificar:** os três status são distinguíveis na tela.
 
-- [ ] **T5.5 — Navegar por data**
+- [x] **T5.5 — Navegar por data**
   - Botões "Dia anterior", "Hoje" e "Próximo dia", além de `<input type="date">`
     que envia por GET.
   - **Verificar:** cada botão muda a data e recarrega a agenda correta.
 
-- [ ] **T5.6 — Adicionar atalho "Novo agendamento"**
+- [x] **T5.6 — Adicionar atalho "Novo agendamento"**
   - Botão com classe `no-print` apontando para `agendamento_form.php`.
   - **Verificar:** o botão abre o formulário de novo agendamento.
 
-- [ ] **T5.7 — Rodar o roteiro da F4**
+- [x] **T5.7 — Rodar o roteiro da F4**
   - CA1: uma data, 3 colunas.
   - CA2: bloco posicionado por início/duração.
   - CA3: status visualmente distintos.
@@ -396,35 +396,35 @@ controle/
 
 ## 9. Fase 6 — F5: Histórico, filtros e PDF
 
-- [ ] **T6.1 — Criar filtros em `historico.php`**
+- [x] **T6.1 — Criar filtros em `historico.php`**
   - Campos: cliente (texto), profissional (select), data inicial, data final e
     status (select). Enviar por GET.
   - Montar o `WHERE` dinamicamente **apenas com fragmentos fixos** e valores
     via `bindValue`/`execute`.
   - **Verificar:** cada filtro isolado retorna o subconjunto esperado.
 
-- [ ] **T6.2 — Exibir a lista filtrada**
+- [x] **T6.2 — Exibir a lista filtrada**
   - Tabela com data, hora, cliente, telefone, profissional, serviço, valor e
     status; mensagem quando não houver resultados.
   - **Verificar:** os dados exibidos batem com o banco; combinação de filtros
     funciona.
 
-- [ ] **T6.3 — Usar status `realizado` como histórico**
+- [x] **T6.3 — Usar status `realizado` como histórico**
   - Com o filtro `realizado`, a lista mostra apenas atendimentos concluídos.
   - **Verificar:** agendados e cancelados não aparecem nesse filtro.
 
-- [ ] **T6.4 — Criar regras de impressão em `estilo.css`**
+- [x] **T6.4 — Criar regras de impressão em `estilo.css`**
   - `@media print`: esconder `.no-print`, remover sombras/cores de fundo
     desnecessárias, ajustar margens e fonte.
   - **Verificar:** na pré-visualização de impressão, menu e botões somem.
 
-- [ ] **T6.5 — Adicionar botão "Exportar PDF"**
+- [x] **T6.5 — Adicionar botão "Exportar PDF"**
   - Botão `no-print` que chama `window.print()` em `agenda.php` e
     `historico.php`.
   - **Verificar:** a pré-visualização mostra apenas o conteúdo; a agenda mantém
     as colunas por profissional e os rótulos de status.
 
-- [ ] **T6.6 — Rodar o roteiro da F5**
+- [x] **T6.6 — Rodar o roteiro da F5**
   - CA1: filtros por cliente, profissional, período e status.
   - CA2: `realizado` funciona como histórico.
   - CA3: PDF gerado por `window.print()` contém os dados exibidos.
@@ -436,20 +436,20 @@ controle/
 
 ## 10. Fase 7 — Fechamento
 
-- [ ] **T7.1 — Revisão de segurança**
+- [x] **T7.1 — Revisão de segurança**
   - Todos os POST têm CSRF; todas as saídas usam `e()`; todas as consultas com
     dados de usuário usam prepared statements; nenhuma credencial versionada;
     páginas internas chamam `exigir_login()`.
   - **Verificar:** `git grep -n "config.php"` e `git status` sem segredos;
     testar um POST sem token (deve falhar).
 
-- [ ] **T7.2 — Teste completo de ponta a ponta**
+- [x] **T7.2 — Teste completo de ponta a ponta**
   - Recriar o banco do zero (`schema.sql` + `seed.sql`), refazer o roteiro das
     F1 a F5 em sequência e reiniciar o Apache/MySQL para confirmar a
     persistência.
   - **Verificar:** todos os critérios de aceitação do `PRODUCT.md` passam.
 
-- [ ] **T7.3 — Atualizar o `README.md`**
+- [x] **T7.3 — Atualizar o `README.md`**
   - Instalação, importação do banco, usuário inicial, como rodar e como
     redefinir os dados.
   - **Verificar:** seguir o README em uma pasta limpa funciona.
@@ -457,6 +457,8 @@ controle/
 - [ ] **T7.4 — Commit final e tag**
   - Commit com a mensagem `chore: MVP concluído` e tag `v1.0.0`.
   - **Verificar:** `git log --oneline` e `git tag` mostram o commit e a tag.
+  - **Pendente:** a tag `v1.0.0` não foi criada neste ambiente (`git tag` vazio).
+    Os commits de entrega existem; falta só decidir e criar a tag.
 
 ---
 
@@ -662,18 +664,24 @@ controle/
     (120), e-mail (160), telefone (30) e textos (1000).
   - **Verificar:** grep sem chamadas/definições removidas; POSTs com 121 e
     1001 caracteres rejeitados; nenhum cliente de teste gravado; `php -l` OK."
-- [ ] **T12.6 — Atualizar checkboxes das fases e a documentação**
+- [x] **T12.6 — Atualizar checkboxes das fases e a documentação**
+  - Checkboxes das fases 0–7 (F1–F5) e do “Critério de pronto” marcados;
+    T7.4 permanece desmarcado porque a tag `v1.0.0` não foi criada.
+  - `DOCUMENTACAO.md`: Fase 12 adicionada com os 5 commits de acabamento e o
+    estado atual do projeto.
+  - **Verificar:** `grep` sem checkboxes pendentes exceto T7.4; documentação
+    revisada com fatos do `git log`.
 
 ---
 
 ## 11. Critério de pronto (resumo)
 
-- [ ] F1 a F5 com todos os critérios de aceitação verificados.
-- [ ] Dados persistem no MySQL após reiniciar o servidor.
-- [ ] Nenhuma página interna acessível sem login.
-- [ ] Conflito de horário bloqueado por profissional, incluindo intervalos que
+- [x] F1 a F5 com todos os critérios de aceitação verificados.
+- [x] Dados persistem no MySQL após reiniciar o servidor.
+- [x] Nenhuma página interna acessível sem login.
+- [x] Conflito de horário bloqueado por profissional, incluindo intervalos que
       encostam; cancelados não ocupam horário.
-- [ ] Agenda em 3 colunas com blocos posicionados por horário/duração.
-- [ ] Filtros e exportação em PDF funcionando.
-- [ ] Sem erros/warnings PHP nas telas; sem credenciais no Git.
-- [ ] README permite outra pessoa instalar e testar.
+- [x] Agenda em 3 colunas com blocos posicionados por horário/duração.
+- [x] Filtros e exportação em PDF funcionando.
+- [x] Sem erros/warnings PHP nas telas; sem credenciais no Git.
+- [x] README permite outra pessoa instalar e testar.
