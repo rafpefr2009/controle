@@ -626,6 +626,25 @@ controle/
 
 ---
 
+## 10.5 Fase 12 — Acabamentos finais (16/12/2026)
+
+> Pedido do responsável após a revisão: data da prévia sempre atual, retorno
+> do visitante ao horário escolhido e demais sugestões aplicáveis.
+
+- [x] **T12.1 — Prévia sempre com o dia atual**
+  - `data_extenso()` em `horarios.php` (pt-BR, sem depender de locale) e
+    `index.php` usando `data_referencia()` no lugar da data fixa.
+  - **Verificar:** HTML da abertura mostra “quarta-feira, 16 de dezembro de
+    2026”; `php -l` sem erros.
+
+- [ ] **T12.2 — Visitante mantém data, profissional e hora ao entrar**
+- [ ] **T12.3 — Logout por POST com CSRF**
+- [ ] **T12.4 — Validação de valor com ponto de milhar**
+- [ ] **T12.5 — Limpeza de código morto e limites no cadastro**
+- [ ] **T12.6 — Atualizar checkboxes das fases e a documentação**
+
+---
+
 ## 11. Critério de pronto (resumo)
 
 - [ ] F1 a F5 com todos os critérios de aceitação verificados.

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/horarios.php';
 
 iniciar_sessao();
 
@@ -45,7 +46,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="previa" aria-label="Prévia da agenda do dia">
                 <div class="previa-cabecalho">
                     <h2>Agenda do dia</h2>
-                    <p>terça-feira, 9 de dezembro de 2026 · 6 atendimentos · 3 profissionais</p>
+                    <p><?php echo e(data_extenso(data_referencia())); ?> · 6 atendimentos · 3 profissionais</p>
                 </div>
                 <div class="agenda-timeline">
                     <div class="timeline-cabecalho">

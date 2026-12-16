@@ -73,6 +73,41 @@ function data_exibicao($data)
     return $nomes[$dia_semana] . ', ' . $partes[2] . '/' . $partes[1] . '/' . $partes[0];
 }
 
+// Data por extenso em português, sem depender do locale instalado no servidor.
+function data_extenso($data)
+{
+    $data = normalizar_data($data);
+    $semanas = array(
+        0 => 'domingo',
+        1 => 'segunda-feira',
+        2 => 'terça-feira',
+        3 => 'quarta-feira',
+        4 => 'quinta-feira',
+        5 => 'sexta-feira',
+        6 => 'sábado',
+    );
+    $meses = array(
+        1 => 'janeiro',
+        2 => 'fevereiro',
+        3 => 'março',
+        4 => 'abril',
+        5 => 'maio',
+        6 => 'junho',
+        7 => 'julho',
+        8 => 'agosto',
+        9 => 'setembro',
+        10 => 'outubro',
+        11 => 'novembro',
+        12 => 'dezembro',
+    );
+
+    $partes = explode('-', $data);
+    $dia_semana = (int) date('w', strtotime($data . ' 12:00:00'));
+
+    return $semanas[$dia_semana] . ', ' . (int) $partes[2] . ' de '
+        . $meses[(int) $partes[1]] . ' de ' . $partes[0];
+}
+
 // Aceita o formato H:i (00:00 a 23:59).
 function hora_valida($hora)
 {
