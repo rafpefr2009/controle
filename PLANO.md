@@ -690,11 +690,15 @@ controle/
     (AgendaSalão como case study), formação e contato; menu responsivo.
   - **Verificar:** todas as seis seções e os cinco arquivos responderam 200 em
     `http://localhost/controle/portfolio/`; sem CDN/dependências; `node --check`
-    sem erros no JS."
+    sem erros no JS.
 
-- [ ] **T13.3 — Preparar o kit para o protótipo no Figma**
-  - Telas em SVG, capturas do site e roteiro de navegação para importar no Figma.
-  - **Verificar:** arquivos presentes e roteiro com frames/interações.
+- [x] **T13.3 — Preparar o kit para o protótipo no Figma**
+  - `portfolio/figma-kit/telas/01-inicio.svg` a `06-contato.svg`, capturas em
+    `capturas/` e `README.md` com importação, fluxo de cliques, tokens e
+    componentes. As telas são vetoriais e editáveis após importar no Figma.
+  - **Verificar:** seis SVGs analisados como XML válido; duas PNG geradas
+    (1440x5600 e 1440x3000); roteiro com 12 interações e fluxo principal
+    Início → Projetos → Formação → Contato → Início.
 
 - [ ] **T13.4 — Documentar e verificar a entrega**
   - README do portfólio, `DOCUMENTACAO.md`, link no README raiz e checagem final.

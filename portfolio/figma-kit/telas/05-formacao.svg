@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+    <rect width="1440" height="900" fill="#eef2f7"/>
+
+    <rect width="1440" height="72" fill="#ffffff"/>
+    <text x="80" y="44" font-family="sans-serif" font-size="22" font-weight="700" fill="#1f2937">RP · Rafael Pegrucci</text>
+    <g font-family="sans-serif" font-size="15" fill="#64748b">
+        <text x="760" y="44">Sobre</text>
+        <text x="860" y="44">Habilidades</text>
+        <text x="995" y="44">Projetos</text>
+        <text x="1105" y="44">Formação</text>
+        <text x="1230" y="44">Contato</text>
+    </g>
+    <rect y="71" width="1440" height="1" fill="#e2e8f0"/>
+
+    <text x="80" y="145" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#5b21b6">FORMAÇÃO E PERCURSO</text>
+    <text x="80" y="205" font-family="sans-serif" font-size="42" font-weight="800" fill="#1f2937">Como o projeto foi construído</text>
+
+    <rect x="157" y="270" width="4" height="500" fill="#ddd6fe"/>
+    <g>
+        <circle cx="159" cy="290" r="24" fill="#5b21b6"/>
+        <text x="159" y="299" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#ffffff">1</text>
+        <text x="215" y="280" font-family="sans-serif" font-size="23" font-weight="700" fill="#1f2937">Concepção</text>
+        <text x="215" y="314" font-family="sans-serif" font-size="17" fill="#475569">Definição do problema, das funcionalidades essenciais e dos critérios de aceitação.</text>
+
+        <circle cx="159" cy="390" r="24" fill="#5b21b6"/>
+        <text x="159" y="399" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#ffffff">2</text>
+        <text x="215" y="380" font-family="sans-serif" font-size="23" font-weight="700" fill="#1f2937">Design e protótipo</text>
+        <text x="215" y="414" font-family="sans-serif" font-size="17" fill="#475569">Mapa de telas, identidade visual, wireframes em SVG e protótipo navegável.</text>
+
+        <circle cx="159" cy="490" r="24" fill="#5b21b6"/>
+        <text x="159" y="499" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#ffffff">3</text>
+        <text x="215" y="480" font-family="sans-serif" font-size="23" font-weight="700" fill="#1f2937">Implementação</text>
+        <text x="215" y="514" font-family="sans-serif" font-size="17" fill="#475569">Back-end em PHP, persistência em MySQL e interface responsiva, uma tarefa por vez.</text>
+
+        <circle cx="159" cy="590" r="24" fill="#5b21b6"/>
+        <text x="159" y="599" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#ffffff">4</text>
+        <text x="215" y="580" font-family="sans-serif" font-size="23" font-weight="700" fill="#1f2937">Verificação</text>
+        <text x="215" y="614" font-family="sans-serif" font-size="17" fill="#475569">Roteiros manuais por funcionalidade, matriz de conflito e testes de segurança.</text>
+
+        <circle cx="159" cy="690" r="24" fill="#5b21b6"/>
+        <text x="159" y="699" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#ffffff">5</text>
+        <text x="215" y="680" font-family="sans-serif" font-size="23" font-weight="700" fill="#1f2937">Documentação</text>
+        <text x="215" y="714" font-family="sans-serif" font-size="17" fill="#475569">Registro de decisões, alterações, dificuldades, soluções e evolução do projeto.</text>
+    </g>
+
+    <rect x="980" y="250" width="380" height="300" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="1016" y="300" font-family="sans-serif" font-size="20" font-weight="700" fill="#5b21b6">A disciplina</text>
+    <text x="1016" y="350" font-family="sans-serif" font-size="18" fill="#475569">Projeto Integrador II</text>
+    <text x="1016" y="390" font-family="sans-serif" font-size="18" fill="#475569">Trabalho individual</text>
+    <text x="1016" y="430" font-family="sans-serif" font-size="18" fill="#475569">Protótipo + site estático</text>
+    <text x="1016" y="470" font-family="sans-serif" font-size="18" fill="#475569">Apresentação em portfólio</text>
+    <text x="1016" y="520" font-family="sans-serif" font-size="16" fill="#64748b">Cada etapa foi registrada no PLANO.md</text>
+
+    <rect y="850" width="1440" height="50" fill="#111827"/>
+    <text x="80" y="881" font-family="sans-serif" font-size="14" fill="#cbd5e1">© 2026 Rafael Pegrucci · Portfólio digital</text>
+    <text x="1360" y="881" text-anchor="end" font-family="sans-serif" font-size="13" fill="#94a3b8">Frame 05/06 · Formação</text>
+</svg>

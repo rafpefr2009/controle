@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+    <rect width="1440" height="900" fill="#eef2f7"/>
+
+    <rect width="1440" height="72" fill="#ffffff"/>
+    <text x="80" y="44" font-family="sans-serif" font-size="22" font-weight="700" fill="#1f2937">RP · Rafael Pegrucci</text>
+    <g font-family="sans-serif" font-size="15" fill="#64748b">
+        <text x="760" y="44">Sobre</text>
+        <text x="860" y="44">Habilidades</text>
+        <text x="995" y="44">Projetos</text>
+        <text x="1105" y="44">Formação</text>
+        <text x="1230" y="44">Contato</text>
+    </g>
+    <rect y="71" width="1440" height="1" fill="#e2e8f0"/>
+
+    <text x="80" y="145" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#5b21b6">HABILIDADES</text>
+    <text x="80" y="205" font-family="sans-serif" font-size="42" font-weight="800" fill="#1f2937">Competências demonstradas</text>
+    <text x="80" y="245" font-family="sans-serif" font-size="17" fill="#64748b">As habilidades abaixo aparecem de fato no projeto apresentado, não são apenas uma lista.</text>
+
+    <rect x="80" y="290" width="380" height="500" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="116" y="326" width="44" height="44" rx="10" fill="#ede9fe"/>
+    <text x="138" y="355" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#5b21b6">&lt;/&gt;</text>
+    <text x="116" y="414" font-family="sans-serif" font-size="24" font-weight="700" fill="#1f2937">Back-end</text>
+    <g font-family="sans-serif" font-size="16" fill="#475569">
+        <text x="116" y="470">PHP 8 puro, sem frameworks</text>
+        <text x="116" y="520">MySQL com PDO e prepared</text>
+        <text x="116" y="546">statements</text>
+        <text x="116" y="596">Autenticação com sessão e</text>
+        <text x="116" y="622">hash de senha</text>
+        <text x="116" y="672">Validação crítica no servidor</text>
+    </g>
+
+    <rect x="530" y="290" width="380" height="500" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="566" y="326" width="44" height="44" rx="10" fill="#ede9fe"/>
+    <text x="588" y="356" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#5b21b6">▦</text>
+    <text x="566" y="414" font-family="sans-serif" font-size="24" font-weight="700" fill="#1f2937">Front-end</text>
+    <g font-family="sans-serif" font-size="16" fill="#475569">
+        <text x="566" y="470">HTML5 semântico e CSS3</text>
+        <text x="566" y="496">responsivo</text>
+        <text x="566" y="546">JavaScript puro como melhoria</text>
+        <text x="566" y="596">Acessibilidade mínima e foco</text>
+        <text x="566" y="622">visível</text>
+        <text x="566" y="672">Impressão limpa com @media</text>
+        <text x="566" y="698">print</text>
+    </g>
+
+    <rect x="980" y="290" width="380" height="500" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="1016" y="326" width="44" height="44" rx="10" fill="#ede9fe"/>
+    <text x="1038" y="356" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#5b21b6">◇</text>
+    <text x="1016" y="414" font-family="sans-serif" font-size="24" font-weight="700" fill="#1f2937">Processo</text>
+    <g font-family="sans-serif" font-size="16" fill="#475569">
+        <text x="1016" y="470">Git e GitHub com commits</text>
+        <text x="1016" y="496">pequenos</text>
+        <text x="1016" y="546">Planejamento por tarefas</text>
+        <text x="1016" y="572">verificáveis</text>
+        <text x="1016" y="622">Prototipação em SVG e Figma</text>
+        <text x="1016" y="672">Documentação e testes manuais</text>
+    </g>
+
+    <rect y="850" width="1440" height="50" fill="#111827"/>
+    <text x="80" y="881" font-family="sans-serif" font-size="14" fill="#cbd5e1">© 2026 Rafael Pegrucci · Portfólio digital</text>
+    <text x="1360" y="881" text-anchor="end" font-family="sans-serif" font-size="13" fill="#94a3b8">Frame 03/06 · Habilidades</text>
+</svg>

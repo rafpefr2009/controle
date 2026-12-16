@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+    <rect width="1440" height="900" fill="#f8fafc"/>
+
+    <rect width="1440" height="72" fill="#ffffff"/>
+    <text x="80" y="44" font-family="sans-serif" font-size="22" font-weight="700" fill="#1f2937">RP · Rafael Pegrucci</text>
+    <g font-family="sans-serif" font-size="15" fill="#64748b">
+        <text x="760" y="44">Sobre</text>
+        <text x="860" y="44">Habilidades</text>
+        <text x="995" y="44">Projetos</text>
+        <text x="1105" y="44">Formação</text>
+        <text x="1230" y="44">Contato</text>
+    </g>
+    <rect y="71" width="1440" height="1" fill="#e2e8f0"/>
+
+    <text x="80" y="140" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#5b21b6">PROJETOS</text>
+    <text x="80" y="198" font-family="sans-serif" font-size="42" font-weight="800" fill="#1f2937">Projeto em destaque</text>
+    <text x="80" y="238" font-family="sans-serif" font-size="17" fill="#64748b">Um caso completo: problema, solução, tecnologias, decisões e código.</text>
+
+    <rect x="80" y="270" width="1280" height="550" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="110" y="300" width="520" height="490" rx="12" fill="#eef2ff"/>
+    <rect x="140" y="340" width="460" height="410" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="140" y="340" width="460" height="50" rx="10" fill="#ede9fe"/>
+    <text x="160" y="372" font-family="sans-serif" font-size="15" font-weight="700" fill="#3b0764">AgendaSalão</text>
+    <g font-family="sans-serif" font-size="12" fill="#64748b">
+        <text x="200" y="420">07:00</text>
+        <text x="330" y="420">12:00</text>
+        <text x="460" y="420">14:00</text>
+        <text x="560" y="420">20:00</text>
+    </g>
+    <g fill="#ffffff" stroke="#e2e8f0">
+        <rect x="195" y="440" width="360" height="80" rx="6"/>
+        <rect x="195" y="540" width="360" height="80" rx="6"/>
+        <rect x="195" y="640" width="360" height="80" rx="6"/>
+    </g>
+    <rect x="335" y="440" width="80" height="280" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <g font-family="sans-serif" font-size="12">
+        <rect x="220" y="452" width="70" height="56" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="228" y="478" fill="#1e3a8a">07:30</text>
+        <rect x="360" y="452" width="90" height="56" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="368" y="478" fill="#1e3a8a">10:00</text>
+        <rect x="460" y="552" width="80" height="56" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="468" y="578" fill="#14532d">14:00</text>
+    </g>
+    <text x="345" y="590" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748b">almoço</text>
+
+    <rect x="680" y="310" width="210" height="30" rx="15" fill="#ede9fe"/>
+    <text x="695" y="330" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="1" fill="#5b21b6">PROJETO FINAL · PI II</text>
+    <text x="680" y="390" font-family="sans-serif" font-size="40" font-weight="800" fill="#1f2937">AgendaSalão</text>
+    <text x="680" y="432" font-family="sans-serif" font-size="17" fill="#475569">Sistema web para substituir o controle de horários por</text>
+    <text x="680" y="460" font-family="sans-serif" font-size="17" fill="#475569">WhatsApp, com agenda única, histórico e PDF.</text>
+
+    <g font-family="sans-serif">
+        <text x="680" y="515" font-size="13" font-weight="800" letter-spacing="1" fill="#475569">PROBLEMA</text>
+        <text x="680" y="541" font-size="15" fill="#475569">Horários dispersos em conversas, sem visão ampla.</text>
+        <text x="680" y="585" font-size="13" font-weight="800" letter-spacing="1" fill="#475569">SOLUÇÃO</text>
+        <text x="680" y="611" font-size="15" fill="#475569">Agenda por profissional, bloqueio de conflito e login.</text>
+        <text x="680" y="655" font-size="13" font-weight="800" letter-spacing="1" fill="#475569">MEU PAPEL</text>
+        <text x="680" y="681" font-size="15" fill="#475569">Planejamento, design, código, testes e documentação.</text>
+        <text x="680" y="725" font-size="13" font-weight="800" letter-spacing="1" fill="#475569">TECNOLOGIAS</text>
+        <text x="680" y="751" font-size="15" fill="#475569">PHP 8, MySQL, PDO, HTML5, CSS3 e JavaScript puro.</text>
+    </g>
+
+    <rect x="1080" y="440" width="250" height="48" rx="8" fill="#5b21b6"/>
+    <text x="1205" y="471" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ver código no GitHub</text>
+    <rect x="1080" y="504" width="250" height="48" rx="8" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="1205" y="535" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#5b21b6">Ver README</text>
+
+    <rect y="850" width="1440" height="50" fill="#111827"/>
+    <text x="80" y="881" font-family="sans-serif" font-size="14" fill="#cbd5e1">© 2026 Rafael Pegrucci · Portfólio digital</text>
+    <text x="1360" y="881" text-anchor="end" font-family="sans-serif" font-size="13" fill="#94a3b8">Frame 04/06 · Projetos</text>
+</svg>

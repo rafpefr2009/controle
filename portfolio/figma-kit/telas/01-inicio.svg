@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+    <defs>
+        <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3b0764"/>
+            <stop offset="0.6" stop-color="#5b21b6"/>
+            <stop offset="1" stop-color="#4338ca"/>
+        </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#fundo)"/>
+    <rect width="1440" height="72" fill="#ffffff"/>
+    <text x="80" y="44" font-family="sans-serif" font-size="22" font-weight="700" fill="#1f2937">RP · Rafael Pegrucci</text>
+    <g font-family="sans-serif" font-size="15" fill="#64748b">
+        <text x="760" y="44">Sobre</text>
+        <text x="860" y="44">Habilidades</text>
+        <text x="995" y="44">Projetos</text>
+        <text x="1105" y="44">Formação</text>
+        <text x="1230" y="44">Contato</text>
+    </g>
+    <text x="80" y="150" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#ddd6fe">PORTFÓLIO DIGITAL · PROJETO INTEGRADOR II</text>
+    <text x="80" y="270" font-family="sans-serif" font-size="86" font-weight="800" fill="#ffffff">Rafael</text>
+    <text x="80" y="360" font-family="sans-serif" font-size="86" font-weight="800" fill="#c4b5fd">Pegrucci</text>
+    <text x="80" y="420" font-family="sans-serif" font-size="26" font-weight="600" fill="#ffffff">Estudante de Desenvolvimento de Sistemas</text>
+    <text x="80" y="462" font-family="sans-serif" font-size="18" fill="#ede9fe">Construo sistemas web com atenção à organização e à experiência de quem usa.</text>
+    <rect x="80" y="510" width="170" height="52" rx="10" fill="#ffffff"/>
+    <text x="165" y="543" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#3b0764">Ver projetos →</text>
+    <rect x="268" y="510" width="210" height="52" rx="10" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <text x="373" y="543" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#ffffff">Entrar em contato →</text>
+    <g font-family="sans-serif" font-size="16" fill="#ddd6fe">
+        <text x="80" y="630">PHP 8 · back-end</text>
+        <text x="270" y="630">MySQL · persistência</text>
+        <text x="480" y="630">Git · organização</text>
+    </g>
+    <rect x="940" y="190" width="420" height="480" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.35"/>
+    <circle cx="1010" cy="260" r="38" fill="#ffffff"/>
+    <text x="1010" y="274" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="800" fill="#5b21b6">RP</text>
+    <text x="980" y="350" font-family="sans-serif" font-size="20" font-weight="700" fill="#ffffff">Apresentação profissional</text>
+    <g font-family="sans-serif" font-size="16" fill="#ede9fe">
+        <text x="980" y="400">Foco: sistemas web</text>
+        <text x="980" y="450">Processo: planejar → prototipar</text>
+        <text x="980" y="500">→ implementar → documentar</text>
+        <text x="980" y="550">Trabalho: projeto individual</text>
+    </g>
+    <text x="1360" y="870" text-anchor="end" font-family="sans-serif" font-size="13" fill="#ddd6fe">Frame 01/06 · Início</text>
+</svg>

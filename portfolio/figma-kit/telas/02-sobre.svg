@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+    <rect width="1440" height="900" fill="#f8fafc"/>
+
+    <rect width="1440" height="72" fill="#ffffff"/>
+    <text x="80" y="44" font-family="sans-serif" font-size="22" font-weight="700" fill="#1f2937">RP · Rafael Pegrucci</text>
+    <g font-family="sans-serif" font-size="15" fill="#64748b">
+        <text x="760" y="44">Sobre</text>
+        <text x="860" y="44">Habilidades</text>
+        <text x="995" y="44">Projetos</text>
+        <text x="1105" y="44">Formação</text>
+        <text x="1230" y="44">Contato</text>
+    </g>
+    <rect y="71" width="1440" height="1" fill="#e2e8f0"/>
+
+    <text x="80" y="150" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#5b21b6">SOBRE</text>
+    <text x="80" y="215" font-family="sans-serif" font-size="42" font-weight="800" fill="#1f2937">Uma apresentação honesta</text>
+    <text x="80" y="268" font-family="sans-serif" font-size="42" font-weight="800" fill="#1f2937">do meu trabalho</text>
+
+    <rect x="80" y="330" width="480" height="390" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="120" y="370" width="72" height="72" rx="18" fill="#5b21b6"/>
+    <text x="156" y="418" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="800" fill="#ffffff">RP</text>
+    <text x="120" y="490" font-family="sans-serif" font-size="26" font-weight="700" fill="#1f2937">Rafael Pegrucci</text>
+    <text x="120" y="526" font-family="sans-serif" font-size="17" fill="#64748b">Estudante de Desenvolvimento de Sistemas</text>
+    <text x="120" y="590" font-family="sans-serif" font-size="16" fill="#475569">Foco: sistemas web e interfaces utilizáveis</text>
+    <text x="120" y="630" font-family="sans-serif" font-size="16" fill="#475569">Processo: planejar, prototipar, implementar</text>
+    <text x="120" y="662" font-family="sans-serif" font-size="16" fill="#475569">Trabalho: projeto individual</text>
+
+    <g font-family="sans-serif" font-size="18" fill="#334155">
+        <text x="650" y="210">Sou Rafael Pegrucci, estudante de Desenvolvimento de</text>
+        <text x="650" y="248">Sistemas. Tenho me dedicado a transformar problemas</text>
+        <text x="650" y="286">concretos em sistemas simples de usar, com código</text>
+        <text x="650" y="324">organizado e decisões explicadas.</text>
+        <text x="650" y="392">Prefiro resolver o problema antes de escolher a</text>
+        <text x="650" y="430">tecnologia. Por isso, meus projetos passam por</text>
+        <text x="650" y="468">planejamento, desenho das telas, implementação,</text>
+        <text x="650" y="506">verificação manual e documentação do percurso.</text>
+        <text x="650" y="574">Este portfólio reúne essa forma de trabalhar e</text>
+        <text x="650" y="612">destaca o AgendaSalão, desenvolvido do início ao</text>
+        <text x="650" y="650">fim como projeto final da disciplina.</text>
+    </g>
+
+    <rect y="850" width="1440" height="50" fill="#111827"/>
+    <text x="80" y="881" font-family="sans-serif" font-size="14" fill="#cbd5e1">© 2026 Rafael Pegrucci · Portfólio digital</text>
+    <text x="1360" y="881" text-anchor="end" font-family="sans-serif" font-size="13" fill="#94a3b8">Frame 02/06 · Sobre</text>
+</svg>
