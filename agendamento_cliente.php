@@ -2,9 +2,21 @@
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/consultas.php';
 
-// Sem cadastro/login não existe ação de agendamento.
-if (isset($_GET['visitante']) && $_GET['visitante'] === '1') {
-    redirecionar('agenda_cliente.php?visitante=1');
+// Sem cadastro/login não existe ação de agendamento. Guarda a escolha para
+// voltar a ela depois do login, em vez de perder data, profissional e hora.
+$visitante = (isset($_GET['visitante']) && $_GET['visitante'] === '1') || cliente_logado() === null;
+if ($visitante) {
+    $escolha = array();
+    if (isset($_GET['data'])) {
+        $escolha['data'] = normalizar_data($_GET['data']);
+    }
+    if (isset($_GET['profissional'])) {
+        $escolha['profissional'] = (int) $_GET['profissional'];
+    }
+    if (isset($_GET['hora']) && hora_valida($_GET['hora'])) {
+        $escolha['hora'] = trim((string) $_GET['hora']);
+    }
+    redirecionar('login_cliente.php' . (count($escolha) > 0 ? '?' . http_build_query($escolha) : ''));
 }
 
 // Agendamento é uma ação interna: exige cliente autenticado.

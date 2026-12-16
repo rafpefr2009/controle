@@ -637,7 +637,11 @@ controle/
   - **Verificar:** HTML da abertura mostra “quarta-feira, 16 de dezembro de
     2026”; `php -l` sem erros.
 
-- [ ] **T12.2 — Visitante mantém data, profissional e hora ao entrar**
+- [x] **T12.2 — Visitante mantém data, profissional e hora ao entrar**
+  - `agendamento_cliente.php` redireciona ao login com a escolha; `login_cliente.php`
+    leva os parâmetros no formulário e devolve ao mesmo agendamento após entrar.
+  - **Verificar:** GET/POST preservaram `data=2026-12-20`, `profissional=1` e
+    `hora=15:30`; formulário final com a hora preenchida; `php -l` sem erros.
 - [ ] **T12.3 — Logout por POST com CSRF**
 - [ ] **T12.4 — Validação de valor com ponto de milhar**
 - [ ] **T12.5 — Limpeza de código morto e limites no cadastro**

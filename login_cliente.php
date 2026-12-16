@@ -1,11 +1,30 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/horarios.php';
 
 iniciar_sessao();
 
-// Cliente já autenticado vai direto para a agenda dele.
+// Horário escolhido pelo visitante, preservado entre o GET e o POST do login.
+$escolha = array();
+$origem = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+foreach (array('data', 'profissional', 'hora') as $chave) {
+    if (isset($origem[$chave])) {
+        $escolha[$chave] = trim((string) $origem[$chave]);
+    }
+}
+
+$destino = 'agenda_cliente.php';
+if (isset($escolha['hora']) && hora_valida($escolha['hora'])) {
+    $destino = 'agendamento_cliente.php?' . http_build_query(array(
+        'data' => normalizar_data(isset($escolha['data']) ? $escolha['data'] : data_referencia()),
+        'profissional' => isset($escolha['profissional']) ? (int) $escolha['profissional'] : 0,
+        'hora' => $escolha['hora'],
+    ));
+}
+
+// Cliente já autenticado volta ao agendamento escolhido (ou à agenda dele).
 if (cliente_logado() !== null) {
-    redirecionar('agenda_cliente.php');
+    redirecionar($destino);
 }
 
 $erro = '';
@@ -21,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($identificador_digitado === '' || $senha === '') {
         $erro = 'Informe e-mail (ou usuário) e senha.';
     } elseif (entrar_cliente($identificador_digitado, $senha)) {
-        redirecionar('agenda_cliente.php');
+        redirecionar($destino);
     } else {
         $erro = 'E-mail, usuário ou senha inválidos.';
     }
@@ -56,6 +75,9 @@ require_once __DIR__ . '/includes/header.php';
 
                 <form method="post" action="login_cliente.php">
                     <?php echo csrf_campo(); ?>
+                    <?php foreach ($escolha as $chave => $valor): ?>
+                        <input type="hidden" name="<?php echo e($chave); ?>" value="<?php echo e($valor); ?>">
+                    <?php endforeach; ?>
                     <div class="form-campo">
                         <label class="label-text" for="campo-identificador-cliente-login">E-mail ou usuário</label>
                         <input class="input" id="campo-identificador-cliente-login" name="identificador" type="text"
