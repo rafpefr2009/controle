@@ -684,10 +684,13 @@ controle/
     AgendaSalão; esta fase é adicionada ao `PLANO.md`.
   - **Verificar:** leitura do §6 sem alteração nas regras F1–F5.
 
-- [ ] **T13.2 — Criar a página estática do portfólio**
-  - `portfolio/index.html`, `css/estilo.css`, `js/app.js` e assets locais.
-  - **Verificar:** abrir `http://localhost/controle/portfolio/`; seções e links
-    funcionando; sem dependências externas; responsivo.
+- [x] **T13.2 — Criar a página estática do portfólio**
+  - `portfolio/index.html`, `css/estilo.css`, `js/app.js`, `assets/agenda-preview.svg`
+    e `assets/favicon.svg`. Seções: início, sobre, habilidades, projeto
+    (AgendaSalão como case study), formação e contato; menu responsivo.
+  - **Verificar:** todas as seis seções e os cinco arquivos responderam 200 em
+    `http://localhost/controle/portfolio/`; sem CDN/dependências; `node --check`
+    sem erros no JS."
 
 - [ ] **T13.3 — Preparar o kit para o protótipo no Figma**
   - Telas em SVG, capturas do site e roteiro de navegação para importar no Figma.
