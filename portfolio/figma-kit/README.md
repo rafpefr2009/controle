@@ -114,10 +114,11 @@ empilha as colunas até `900 px` e transforma o menu em botão até `700 px`.
 
 ## Antes de entregar
 
-- [ ] Substitua `seu.email@exemplo.com` por um e-mail real em
-      `portfolio/index.html` e no frame `06-contato.svg`.
-- [ ] Adicione o link do LinkedIn nos dois lugares.
-- [ ] Atualize o ano do rodapé se a entrega acontecer em outro ano (no site o
-      ano é automático via `portfolio/js/app.js`; nos SVG é texto fixo).
+- [x] E-mail `rafapegrucci2009@gmail.com` preenchido em `portfolio/index.html`
+      e no frame `06-contato.svg`.
+- [x] Sem LinkedIn informado: o bloco foi removido do site e do frame, sem
+      texto provisório.
+- [x] Ano `2026` conferido no rodapé (no site é automático via `app.js`; nos
+      SVG é texto fixo e deve ser ajustado em outro ano).
 - [ ] Confira se o protótipo começa no frame `01-inicio`.
 - [ ] Exporte um PDF ou compartilhe o link do protótipo conforme o enunciado.

@@ -42,20 +42,18 @@ todos os caminhos são relativos.
 
 ## Antes de publicar
 
-Edite `portfolio/index.html`:
+O e-mail **rafapegrucci2009@gmail.com** já está preenchido em
+`portfolio/index.html` e no frame `06-contato.svg`. Como não há perfil no
+LinkedIn, o bloco foi removido das duas peças — não deixamos texto provisório
+aparecendo na entrega.
 
-1. Troque `seu.email@exemplo.com` por um e-mail real (aparece no texto e no
-   `mailto:`).
-2. Substitua “Adicione o link do seu perfil” pelo link do LinkedIn, dentro de
-   uma âncora `<a>`.
-3. Confira os links do GitHub; hoje apontam para
+Confira ainda:
+
+1. Os links do GitHub; hoje apontam para
    `https://github.com/rafpefr2009/controle`.
-4. Se o ano atual mudar, não é preciso editar o rodapé do site: `js/app.js`
+2. Se o ano atual mudar, não é preciso editar o rodapé do site: `js/app.js`
    preenche o ano automaticamente. Os SVGs do kit, por outro lado, têm ano
    fixo — ajuste `06-contato.svg` se necessário.
-
-O e-mail e o LinkedIn também aparecem no frame `06-contato.svg`. Atualize os
-dois lugares para manter site e protótipo iguais.
 
 ## Publicar no GitHub Pages
 

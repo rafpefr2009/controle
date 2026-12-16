@@ -266,9 +266,9 @@ conflito foi relaxada para "fazer o código passar": a comparação inclusiva
 O projeto hoje atende F1–F5 e as fases 8–13 do `PLANO.md`, com persistência em
 MySQL, acesso do cliente e a entrega adicional do portfólio. Todos os
 checkboxes das tarefas implementadas e do "Critério de pronto" estão marcados,
-exceto a tag `v1.0.0` (T7.4), que depende de decisão do responsável. Antes de
-publicar o portfólio, falta substituir o e-mail de exemplo e adicionar o
-LinkedIn em `portfolio/index.html` e no frame `06-contato.svg`. Os itens da
+exceto a tag `v1.0.0` (T7.4), que depende de decisão do responsável. No
+portfólio, o e-mail de contato já está preenchido e o bloco de LinkedIn foi
+removido das duas peças porque não foi informado perfil público. Os itens da
 lista "funcionalidades futuras" de `PRODUCT.md` (CRUD de profissionais,
 notificações, relatórios, perfis reais, multi-unidade etc.) continuam fora do
 escopo.
