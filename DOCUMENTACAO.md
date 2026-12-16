@@ -157,8 +157,8 @@ ler PRODUCT/PLANO/AGENTS → implementar só o necessário → verificar
 
 O commit de documentação correspondente marca as tarefas T12.1–T12.6, atualiza
 os checkboxes das fases F1–F5 e o "Critério de pronto" no `PLANO.md`, e registra
-aqui esta rodada. A tag `v1.0.0` (T7.4) segue **pendente**: `git tag` está vazio
-e criar tag é decisão do responsável, não foi feito automaticamente.
+aqui esta rodada. A tag `v1.0.0` (T7.4) estava pendente nesse momento e foi
+criada em 16/12/2026, após decisão explícita do responsável.
 
 ### Portfólio digital individual — Fase 13 (16/12/2026)
 
@@ -167,6 +167,9 @@ e criar tag é decisão do responsável, não foi feito automaticamente.
 | `c4ddf5a` | `PRODUCT.md`, `PLANO.md` | Registro da mudança de escopo: portfólio separado, individual e estático, com o AgendaSalão como único case study. | Leitura do §6 sem alterar F1–F5; Fase 13 criada no `PLANO.md`. |
 | `392a49c` | `portfolio/index.html`, `css/estilo.css`, `js/app.js`, `assets/*.svg`, `PLANO.md` | Página com seis seções, menu responsivo, identidade própria e sem dependências externas. | Seis seções e cinco arquivos com HTTP 200 em `/portfolio/`; sem CDN; `node --check` OK. |
 | `acdc989` | `portfolio/figma-kit/*`, `PLANO.md` | Seis frames SVG, duas capturas e guia de importação com 12 interações, tokens e componentes para o Figma. | XML válido nos seis SVGs; PNGs de 1440x5600 e 1440x3000; roteiro com fluxo Início → Projetos → Formação → Contato → Início. |
+| `0d35330` | `portfolio/index.html`, `06-contato.svg`, READMEs, `DOCUMENTACAO.md` | E-mail real preenchido e bloco de LinkedIn removido do site e do protótipo. | HTTP 200; grep sem placeholder; SVG XML válido. |
+| `fea629e` | `docs/*`, `README.md`, `portfolio/README.md` | Cópia estática pronta para GitHub Pages na pasta `docs/`, com instruções de publicação. | Cinco arquivos em `docs/` responderam 200; e-mail conferido; `node --check` OK. |
+| T7.4 | `PLANO.md`, `DOCUMENTACAO.md` | Commit `chore: MVP concluído` e tag anotada `v1.0.0`. | `git log --oneline` e `git tag` mostram o commit e a tag; `git status` limpo. |
 
 A entrega mantém o padrão adotado desde o início: **escopo registrado antes do
 código, uma tarefa por vez, verificação escrita e commit pequeno**. O portfólio
@@ -256,6 +259,7 @@ de arquivo/camada** e executado em sequência, uma tarefa do `PLANO.md` por vez.
          milhar, limpeza de código morto e limites no cadastro
 16/12  Fase 13: portfólio individual em portfolio/ (HTML/CSS/JS puro)
        + kit SVG/PNG e roteiro para importar o protótipo no Figma
+       + e-mail real, sem bloco de LinkedIn, cópia em docs/ e tag v1.0.0
 ```
 
 As mudanças de escopo seguiram sempre o mesmo padrão: **registrar em
@@ -266,7 +270,7 @@ conflito foi relaxada para "fazer o código passar": a comparação inclusiva
 O projeto hoje atende F1–F5 e as fases 8–13 do `PLANO.md`, com persistência em
 MySQL, acesso do cliente e a entrega adicional do portfólio. Todos os
 checkboxes das tarefas implementadas e do "Critério de pronto" estão marcados,
-exceto a tag `v1.0.0` (T7.4), que depende de decisão do responsável. No
+inclusive T7.4, com a tag `v1.0.0` criada após decisão do responsável. No
 portfólio, o e-mail de contato já está preenchido e o bloco de LinkedIn foi
 removido das duas peças porque não foi informado perfil público. Os itens da
 lista "funcionalidades futuras" de `PRODUCT.md` (CRUD de profissionais,
@@ -287,11 +291,12 @@ Get-ChildItem -Recurse -Filter *.php |
 git status --short
 git diff --stat
 git log --oneline -10
+git tag
 ```
 
 Resultado: `php -l` sem erros, nenhum `var_dump`/`print_r`/`die` de depuração,
 nenhum segredo versionado (`includes/config.php` ignorado pelo Git) e working
-tree limpo após os commits das duas rodadas de 16/12. Também foi feito grep por
+tree limpo após os commits de 16/12, incluindo a Fase 13. Também foi feito grep por
 funções e classes CSS removidas (sem ocorrências) e pelos testes HTTP descritos
 na tabela da Fase 12.
 

@@ -454,11 +454,11 @@ controle/
     redefinir os dados.
   - **Verificar:** seguir o README em uma pasta limpa funciona.
 
-- [ ] **T7.4 — Commit final e tag**
+- [x] **T7.4 — Commit final e tag**
   - Commit com a mensagem `chore: MVP concluído` e tag `v1.0.0`.
   - **Verificar:** `git log --oneline` e `git tag` mostram o commit e a tag.
-  - **Pendente:** a tag `v1.0.0` não foi criada neste ambiente (`git tag` vazio).
-    Os commits de entrega existem; falta só decidir e criar a tag.
+  - **Concluído em 16/12/2026:** tag anotada criada após a Fase 13, com o
+    portfólio e o MVP finalizados.
 
 ---
 
@@ -666,11 +666,11 @@ controle/
     1001 caracteres rejeitados; nenhum cliente de teste gravado; `php -l` OK."
 - [x] **T12.6 — Atualizar checkboxes das fases e a documentação**
   - Checkboxes das fases 0–7 (F1–F5) e do “Critério de pronto” marcados;
-    T7.4 permanece desmarcado porque a tag `v1.0.0` não foi criada.
+    T7.4 passou a ser marcado quando a tag `v1.0.0` foi criada.
   - `DOCUMENTACAO.md`: Fase 12 adicionada com os 5 commits de acabamento e o
     estado atual do projeto.
-  - **Verificar:** `grep` sem checkboxes pendentes exceto T7.4; documentação
-    revisada com fatos do `git log`.
+  - **Verificar:** `grep` sem checkboxes pendentes; documentação revisada com
+    fatos do `git log`.
 
 ---
 
