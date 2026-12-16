@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $valor_numero = valor_para_float($valor);
-    if ($valor === '' || !is_numeric(str_replace(',', '.', $valor))) {
+    if (!valor_valido($valor)) {
         $erros[] = 'Informe um valor padrão válido.';
     } elseif ($valor_numero < 0) {
         $erros[] = 'O valor não pode ser negativo.';

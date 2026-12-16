@@ -647,7 +647,11 @@ controle/
     valida o CSRF; `.sair-form` mantém o botão alinhado no topo.
   - **Verificar:** POST válido encerra a sessão e volta ao login; POST sem token
     retorna 403; `php -l` sem erros.
-- [ ] **T12.4 — Validação de valor com ponto de milhar**
+- [x] **T12.4 — Validação de valor com ponto de milhar**
+  - `valor_valido()` em `funcoes.php`, usada por `servico_form.php` e
+    `agendamento_form.php` junto com `valor_para_float()`.
+  - **Verificar:** `1.234,56`, `1234.56`, `R$ 1.234,56` aceitos e convertidos
+    para `1234.56`; texto vazio/não numérico rejeitado; `php -l` sem erros.
 - [ ] **T12.5 — Limpeza de código morto e limites no cadastro**
 - [ ] **T12.6 — Atualizar checkboxes das fases e a documentação**
 

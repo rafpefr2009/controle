@@ -72,6 +72,23 @@ function valor_para_float($valor)
     return (float) $valor;
 }
 
+// Valida valores como 1234,56 / 1234.56 / 1.234,56 / R$ 1.234,56.
+function valor_valido($valor)
+{
+    $texto = trim(str_replace(array('R$', ' '), '', (string) $valor));
+
+    if ($texto === '') {
+        return false;
+    }
+
+    if (strpos($texto, ',') !== false) {
+        $texto = str_replace('.', '', $texto);
+        $texto = str_replace(',', '.', $texto);
+    }
+
+    return preg_match('/^-?\d+(\.\d{1,2})?$/', $texto) === 1;
+}
+
 // Gera (uma vez por sessão) o token CSRF.
 function csrf_token()
 {

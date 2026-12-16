@@ -104,10 +104,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erros[] = 'A duração deve ser maior que zero.';
     }
 
-    $valor_texto = str_replace(',', '.', $valores['valor']);
-    if ($valor_texto === '' || !is_numeric($valor_texto)) {
+    $valor_numero = valor_para_float($valores['valor']);
+    if (!valor_valido($valores['valor'])) {
         $erros[] = 'Informe um valor válido.';
-    } elseif ((float) $valor_texto < 0) {
+    } elseif ($valor_numero < 0) {
         $erros[] = 'O valor não pode ser negativo.';
     }
 
@@ -147,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'data' => $valores['data'],
             'hora_inicio' => $valores['hora_inicio'],
             'duracao_min' => $valores['duracao_min'],
-            'valor' => (float) $valor_texto,
+            'valor' => $valor_numero,
             'observacoes' => $valores['observacoes'],
             'criado_por_usuario_id' => (int) $usuario['id'],
         );
