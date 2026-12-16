@@ -1,5 +1,7 @@
 <?php
 
+// LEGADO: arquivo do protótipo visual, não incluído pelas páginas do sistema.
+// Mantido apenas como referência histórica; use includes/horarios.php no código atual.
 // Dados fictícios e regras de horário do protótipo visual (sem banco de dados).
 
 // Expediente: 07:00–20:00, com almoço de 12:00 às 14:00.

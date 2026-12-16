@@ -652,7 +652,16 @@ controle/
     `agendamento_form.php` junto com `valor_para_float()`.
   - **Verificar:** `1.234,56`, `1234.56`, `R$ 1.234,56` aceitos e convertidos
     para `1234.56`; texto vazio/não numérico rejeitado; `php -l` sem erros.
-- [ ] **T12.5 — Limpeza de código morto e limites no cadastro**
+- [x] **T12.5 — Limpeza de código morto e limites no cadastro**
+  - Removidas `profissionais_do_dia()`, `buscar_cliente_para_login()` e
+    `usuario_cliente_em_uso()` de `consultas.php`; CSS morto removido
+    (`.previa-*`, `.faixa-almoco`, `.linha-agora`, `.form-profissional`,
+    `.horario-somente-leitura`, variáveis `--color-*`); `agenda_prototipo.php`
+    marcado como legado.
+  - `cadastro_cliente.php`: `maxlength` e validação no servidor para nome
+    (120), e-mail (160), telefone (30) e textos (1000).
+  - **Verificar:** grep sem chamadas/definições removidas; POSTs com 121 e
+    1001 caracteres rejeitados; nenhum cliente de teste gravado; `php -l` OK."
 - [ ] **T12.6 — Atualizar checkboxes das fases e a documentação**
 
 ---

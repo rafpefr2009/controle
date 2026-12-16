@@ -46,21 +46,6 @@ function profissionais_para_formulario($incluir_id = 0)
     return $lista;
 }
 
-// Profissionais ativos e quem já tem atendimento na data (histórico do dia).
-function profissionais_do_dia($data)
-{
-    $consulta = db()->prepare(
-        'SELECT DISTINCT p.id, p.nome, p.ativo
-         FROM profissionais p
-         LEFT JOIN agendamentos a ON a.profissional_id = p.id AND a.data = :data
-         WHERE p.ativo = 1 OR a.id IS NOT NULL
-         ORDER BY p.nome'
-    );
-    $consulta->execute(array(':data' => normalizar_data($data)));
-
-    return $consulta->fetchAll();
-}
-
 function servicos_todos()
 {
     return db()->query(
@@ -164,46 +149,10 @@ function clientes_visiveis_ids($cliente_id)
     return $ids;
 }
 
-function buscar_cliente_para_login($identificador)
-{
-    $consulta = db()->prepare(
-        'SELECT id, nome, email, usuario, telefone, senha_hash, ativo
-         FROM clientes
-         WHERE email = :email OR usuario = :usuario
-         LIMIT 1'
-    );
-    $consulta->execute(array(
-        ':email' => (string) $identificador,
-        ':usuario' => (string) $identificador,
-    ));
-
-    $registro = $consulta->fetch();
-
-    return $registro ? $registro : null;
-}
-
 function email_cliente_em_uso($email, $ignorar_id = 0)
 {
     $sql = 'SELECT id FROM clientes WHERE email = :email';
     $parametros = array(':email' => (string) $email);
-
-    if ((int) $ignorar_id > 0) {
-        $sql .= ' AND id <> :ignorar_id';
-        $parametros[':ignorar_id'] = (int) $ignorar_id;
-    }
-
-    $sql .= ' LIMIT 1';
-
-    $consulta = db()->prepare($sql);
-    $consulta->execute($parametros);
-
-    return (bool) $consulta->fetch();
-}
-
-function usuario_cliente_em_uso($usuario, $ignorar_id = 0)
-{
-    $sql = 'SELECT id FROM clientes WHERE usuario = :usuario';
-    $parametros = array(':usuario' => (string) $usuario);
 
     if ((int) $ignorar_id > 0) {
         $sql .= ' AND id <> :ignorar_id';

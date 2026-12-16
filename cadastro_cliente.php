@@ -24,14 +24,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (strlen($valores['nome']) < 3) {
         $erros[] = 'Informe o nome completo (mínimo de 3 caracteres).';
+    } elseif (strlen($valores['nome']) > 120) {
+        $erros[] = 'O nome deve ter no máximo 120 caracteres.';
     }
 
     if (!filter_var($valores['email'], FILTER_VALIDATE_EMAIL)) {
         $erros[] = 'Informe um e-mail válido. Ele será o seu login.';
+    } elseif (strlen($valores['email']) > 160) {
+        $erros[] = 'O e-mail deve ter no máximo 160 caracteres.';
     }
 
     if (!telefone_valido($valores['telefone'])) {
         $erros[] = 'Informe um telefone válido com DDD (10 ou 11 dígitos).';
+    } elseif (strlen($valores['telefone']) > 30) {
+        $erros[] = 'O telefone deve ter no máximo 30 caracteres.';
+    }
+
+    if (strlen($valores['alergias_restricoes']) > 1000 || strlen($valores['observacoes']) > 1000) {
+        $erros[] = 'Alergias e observações devem ter no máximo 1000 caracteres cada.';
     }
 
     if (strlen($senha) < 8) {
@@ -101,7 +111,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="form-campo">
                     <label class="label-text" for="campo-nome-cliente">Nome completo</label>
                     <input class="input" id="campo-nome-cliente" name="nome" type="text"
-                           value="<?php echo e($valores['nome']); ?>" autocomplete="name" required minlength="3"
+                           value="<?php echo e($valores['nome']); ?>" autocomplete="name" required minlength="3" maxlength="120"
                            data-mensagem-curta="Informe o nome completo."
                            placeholder="Ex.: Maria Silva" aria-describedby="ajuda-nome-cliente">
                     <p class="campo-ajuda" id="ajuda-nome-cliente">Como seu nome aparecerá no agendamento.</p>
@@ -111,14 +121,14 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="form-campo">
                         <label class="label-text" for="campo-email-cadastro">E-mail</label>
                         <input class="input" id="campo-email-cadastro" name="email" type="email"
-                               value="<?php echo e($valores['email']); ?>" autocomplete="email" required
+                               value="<?php echo e($valores['email']); ?>" autocomplete="email" required maxlength="160"
                                placeholder="Ex.: maria@exemplo.com" aria-describedby="ajuda-email-cadastro">
                         <p class="campo-ajuda" id="ajuda-email-cadastro">Esse e-mail será o seu login.</p>
                     </div>
                     <div class="form-campo">
                         <label class="label-text" for="campo-telefone-cadastro">Telefone</label>
                         <input class="input" id="campo-telefone-cadastro" name="telefone" type="tel"
-                               value="<?php echo e($valores['telefone']); ?>" autocomplete="tel" required
+                               value="<?php echo e($valores['telefone']); ?>" autocomplete="tel" required maxlength="30"
                                placeholder="Ex.: (11) 99999-0000" aria-describedby="ajuda-telefone-cadastro">
                         <p class="campo-ajuda" id="ajuda-telefone-cadastro">Telefone com DDD, apenas números ou com máscara.</p>
                     </div>
@@ -127,14 +137,14 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="form-campo">
                     <label class="label-text" for="campo-alergias-cadastro">Alergias ou restrições</label>
                     <textarea class="input" id="campo-alergias-cadastro" name="alergias_restricoes" rows="2"
-                              placeholder="Ex.: alergia a tintura com amônia"><?php echo e($valores['alergias_restricoes']); ?></textarea>
+                              maxlength="1000" placeholder="Ex.: alergia a tintura com amônia"><?php echo e($valores['alergias_restricoes']); ?></textarea>
                     <p class="campo-ajuda">Essa informação fica visível para a equipe do salão.</p>
                 </div>
 
                 <div class="form-campo">
                     <label class="label-text" for="campo-observacoes-cadastro">Observações</label>
                     <textarea class="input" id="campo-observacoes-cadastro" name="observacoes" rows="2"
-                              placeholder="Ex.: prefiro atendimento pela manhã"><?php echo e($valores['observacoes']); ?></textarea>
+                              maxlength="1000" placeholder="Ex.: prefiro atendimento pela manhã"><?php echo e($valores['observacoes']); ?></textarea>
                 </div>
 
                 <div class="form-linha">
