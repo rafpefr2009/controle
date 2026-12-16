@@ -604,9 +604,12 @@ controle/
   - **Verificar:** 4 blocos curtos renderizados em 09/12/2026 com a classe
     aplicada nas duas agendas; `php -l` sem erros.
 
-- [ ] **T11.3 — Ajustar a impressão da timeline horizontal**
-  - A agenda impressa via `window.print()` precisa manter as 3 colunas e os
-    rótulos de status sem cortar a largura.
+- [x] **T11.3 — Ajustar a impressão da timeline horizontal**
+  - `agenda.php` ganha uma tabela `.agenda-impressao` (uma coluna por
+    profissional, com horário, cliente, serviço, valor e rótulo de status);
+    `estilo.css` esconde a timeline e mostra a tabela somente na impressão.
+  - **Verificar:** HTML gerado com 3 colunas e 7 itens, incluindo os 3 status;
+    `php -l` sem erros.
 
 - [ ] **T11.4 — Alinhar `posicao_na_grade()` à escala da grade**
   - A função auxiliar deve usar a mesma escala em px/minuto da timeline.

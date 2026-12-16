@@ -106,7 +106,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         <?php endif; ?>
 
-                <section class="agenda" aria-label="Agenda de <?php echo e(data_exibicao($data)); ?>">
+        <section class="agenda" aria-label="Agenda de <?php echo e(data_exibicao($data)); ?>">
             <div class="agenda-timeline">
                 <div class="timeline-cabecalho">
                     <div class="timeline-canto">Profissional</div>
@@ -177,7 +177,51 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
         </section>
-        <p class="campo-ajuda">
+
+        <!-- Na impressão, uma tabela por profissional cabe na página sem cortar a timeline. -->
+        <section class="agenda-impressao" aria-label="Agenda do dia para impressão">
+            <h2>Agenda de <?php echo e(data_exibicao($data)); ?></h2>
+            <p><?php echo e(expediente_texto()); ?></p>
+            <table class="tabela-impressao">
+                <thead>
+                    <tr>
+                        <?php foreach ($profissionais as $profissional): ?>
+                            <th scope="col"><?php echo e($profissional['nome']); ?></th>
+                        <?php endforeach; ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <?php foreach ($profissionais as $profissional): ?>
+                            <td>
+                                <?php
+                                $itens_impressao = array();
+                                foreach ($agendamentos as $agendamento) {
+                                    if ((int) $agendamento['profissional_id'] === (int) $profissional['id']) {
+                                        $itens_impressao[] = $agendamento;
+                                    }
+                                }
+                                ?>
+                                <?php if (count($itens_impressao) === 0): ?>
+                                    <p>Sem atendimentos.</p>
+                                <?php else: ?>
+                                    <?php foreach ($itens_impressao as $item): ?>
+                                        <div class="item-impressao status-<?php echo e($item['status']); ?>">
+                                            <strong><?php echo e(substr($item['hora_inicio'], 0, 5)); ?> · <?php echo e($item['cliente_nome']); ?></strong>
+                                            <span><?php echo e($item['servico_nome']); ?> · <?php echo (int) $item['duracao_min']; ?> min</span>
+                                            <span><?php echo e(formatar_moeda($item['valor'])); ?></span>
+                                            <span class="rotulo-status"><?php echo e($item['status']); ?></span>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </td>
+                        <?php endforeach; ?>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p class="campo-ajuda no-print">
             Use “Próximo dia” para avançar para datas futuras. Atendimentos cancelados
             continuam visíveis, mas liberam o horário para novo agendamento.
         </p>

@@ -1444,7 +1444,8 @@ textarea {
     }
 }
 
-.print-resumo {
+.print-resumo,
+.agenda-impressao {
     display: none;
 }
 
@@ -1476,8 +1477,52 @@ textarea {
     }
 
     .bloco,
-    .tabela tr {
+    .tabela tr,
+    .item-impressao {
         break-inside: avoid;
+    }
+
+    /* A timeline é horizontal e larga demais para o papel: use a tabela. */
+    .agenda-timeline,
+    .vazio {
+        display: none !important;
+    }
+
+    .agenda-impressao {
+        display: block;
+    }
+
+    .tabela-impressao {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .tabela-impressao th,
+    .tabela-impressao td {
+        padding: 6px;
+        border: 1px solid #999999;
+        text-align: left;
+        vertical-align: top;
+        font-size: 10pt;
+    }
+
+    .tabela-impressao th {
+        background-color: #f3f4f6;
+    }
+
+    .item-impressao {
+        margin-bottom: 8px;
+    }
+
+    .item-impressao strong,
+    .item-impressao span {
+        display: block;
+    }
+
+    .item-impressao .rotulo-status {
+        font-size: 9pt;
+        text-transform: uppercase;
     }
 
     .status-cancelado {
