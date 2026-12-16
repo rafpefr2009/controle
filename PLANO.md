@@ -587,6 +587,33 @@ controle/
 
 ---
 
+## 10.4 Fase 11 — Correções finais e documentação (16/12/2026)
+
+> Correções surgidas da revisão final do site, executadas uma por vez, com
+> verificação própria e commit pequeno. Nenhuma regra de `PRODUCT.md` foi alterada.
+
+- [x] **T11.1 — Preservar o titular ao editar agendamento de dependente**
+  - `agendamento_cliente.php`: titular original (id, nome e telefone) preservado
+    na edição; `includes/consultas.php` continua genérico para a recepção.
+  - **Verificar:** editar agendamento de um dependente logado como responsável;
+    cliente_id/nome/telefone permanecem os do titular e só o horário muda.
+
+- [ ] **T11.2 — Evitar sobreposição das ações em blocos curtos**
+  - Ícones de editar/cancelar não podem cobrir o texto em blocos de 30 min.
+
+- [ ] **T11.3 — Ajustar a impressão da timeline horizontal**
+  - A agenda impressa via `window.print()` precisa manter as 3 colunas e os
+    rótulos de status sem cortar a largura.
+
+- [ ] **T11.4 — Alinhar `posicao_na_grade()` à escala da grade**
+  - A função auxiliar deve usar a mesma escala em px/minuto da timeline.
+
+- [ ] **T11.5 — Documentar o processo de desenvolvimento**
+  - `DOCUMENTACAO.md`: planejamento, referências, decisões, alterações,
+    divisão de tarefas e evolução do projeto.
+
+---
+
 ## 11. Critério de pronto (resumo)
 
 - [ ] F1 a F5 com todos os critérios de aceitação verificados.

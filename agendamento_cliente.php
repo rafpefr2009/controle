@@ -31,6 +31,11 @@ if ($nao_encontrado) {
     $agendamento = null;
 }
 
+// Ao editar, o titular original é preservado: ele pode ser um dependente do responsável logado.
+$titular_id = $editando ? (int) $agendamento['cliente_id'] : (int) $cliente_db['id'];
+$titular_nome = $editando ? (string) $agendamento['cliente_nome'] : (string) $cliente_db['nome'];
+$titular_telefone = $editando ? (string) $agendamento['cliente_telefone'] : (string) $cliente_db['telefone'];
+
 $profissionais = profissionais_ativos();
 $servicos = servicos_ativos();
 
@@ -119,9 +124,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (count($erros) === 0) {
         try {
             $dados = array(
-                'cliente_id' => (int) $cliente_db['id'],
-                'cliente_nome' => (string) $cliente_db['nome'],
-                'cliente_telefone' => (string) $cliente_db['telefone'],
+                'cliente_id' => $titular_id,
+                'cliente_nome' => $titular_nome,
+                'cliente_telefone' => $titular_telefone,
                 'profissional_id' => $profissional_id,
                 'servico_id' => $servico_id,
                 'data' => $data,
@@ -248,13 +253,17 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="form-campo">
                             <label class="label-text" for="campo-cliente-cliente">Cliente</label>
                             <input class="input" id="campo-cliente-cliente" name="cliente" type="text"
-                                   value="<?php echo e($cliente_db['nome']); ?>" readonly aria-describedby="ajuda-cliente-cliente">
-                            <p class="campo-ajuda" id="ajuda-cliente-cliente">Seu cadastro foi identificado automaticamente.</p>
+                                   value="<?php echo e($titular_nome); ?>" readonly aria-describedby="ajuda-cliente-cliente">
+                            <p class="campo-ajuda" id="ajuda-cliente-cliente">
+                                <?php echo $editando && $titular_id !== (int) $cliente_db['id']
+                                    ? 'Titular do agendamento mantido na edição.'
+                                    : 'Seu cadastro foi identificado automaticamente.'; ?>
+                            </p>
                         </div>
                         <div class="form-campo">
                             <label class="label-text" for="campo-telefone-cliente">Telefone</label>
                             <input class="input" id="campo-telefone-cliente" name="telefone" type="tel"
-                                   value="<?php echo e(formatar_telefone($cliente_db['telefone'])); ?>" readonly>
+                                   value="<?php echo e(formatar_telefone($titular_telefone)); ?>" readonly>
                         </div>
                     </div>
 
