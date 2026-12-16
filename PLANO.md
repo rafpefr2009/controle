@@ -700,9 +700,12 @@ controle/
     (1440x5600 e 1440x3000); roteiro com 12 interações e fluxo principal
     Início → Projetos → Formação → Contato → Início.
 
-- [ ] **T13.4 — Documentar e verificar a entrega**
-  - README do portfólio, `DOCUMENTACAO.md`, link no README raiz e checagem final.
-  - **Verificar:** `git status` limpo após o commit e páginas respondendo 200.
+- [x] **T13.4 — Documentar e verificar a entrega**
+  - `portfolio/README.md` (edição e GitHub Pages), link no `README.md` raiz e
+    Fase 13 registrada no `DOCUMENTACAO.md` com os commits da entrega.
+  - **Verificar:** nove arquivos do portfólio responderam 200; `node --check`
+    sem erros; seis SVGs com XML válido; `php -l` sem erros em todo o projeto;
+    grep sem CDN/dependências/debug; `git status` limpo após o commit.
 
 ---
 

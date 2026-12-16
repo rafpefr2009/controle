@@ -43,6 +43,20 @@ Troque o hash em `sql/seed.sql` ou atualize o registro antes de publicar.
 - Estrutura e dados do banco em `sql/`.
 - Modelo lógico e regras de negócio em `MODELO.md`.
 
+## Portfólio digital (entrega adicional)
+
+Além do AgendaSalão, o repositório contém `portfolio/`: site estático
+individual de Rafael Pegrucci para a disciplina Projeto Integrador II, com o
+AgendaSalão como único projeto em destaque. Abra
+`http://localhost/controle/portfolio/` para ver a página.
+
+- Como editar, publicar no GitHub Pages e conferir:
+  [`portfolio/README.md`](portfolio/README.md).
+- Kit para montar o protótipo no Figma (sem arquivo `.fig`):
+  [`portfolio/figma-kit/README.md`](portfolio/figma-kit/README.md).
+
+O sistema PHP/MySQL continua na raiz e não foi alterado por essa entrega.
+
 ## Regras principais
 
 - Expediente 07:00–20:00, almoço 12:00–14:00; o atendimento não atravessa o almoço.

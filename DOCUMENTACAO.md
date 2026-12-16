@@ -34,6 +34,10 @@ O projeto foi conduzido em camadas, sempre com documentação antes de código:
 8. **Acabamentos** — Fase 12 do `PLANO.md`: pedido explícito do responsável
    (data sempre atual, retorno ao horário escolhido e demais sugestões), também
    executado um item por vez, com teste e commit separados.
+9. **Portfólio digital** — Fase 13 do `PLANO.md`: nova entrega registrada em
+   `PRODUCT.md` §6 antes de qualquer arquivo ser criado. Site estático em
+   `portfolio/`, separado do MVP, e kit para importar no Figma na ausência de
+   um arquivo `.fig`.
 
 ### Rotina adotada por tarefa
 
@@ -55,6 +59,8 @@ ler PRODUCT/PLANO/AGENTS → implementar só o necessário → verificar
 | `DESIGN.md` | Paleta, tipografia, componentes e princípios visuais. |
 | `MODELO.md` | Modelo relacional, tabelas, chaves e premissas P1–P5. |
 | `README.md` | Instalação local, banco `controle` e credenciais de demonstração. |
+| `portfolio/README.md` | Edição, verificação e publicação do portfólio no GitHub Pages. |
+| `portfolio/figma-kit/README.md` | Importação dos SVGs, rotas de clique e tokens do protótipo. |
 | `sql/schema.sql`, `sql/seed.sql`, `sql/migracao_v2.sql` | Estrutura, dados iniciais e migração não destrutiva. |
 | Manual do PHP | `password_hash`/`password_verify`, PDO com prepared statements e transações, `htmlspecialchars`, `hash_equals`, sessões. |
 | MDN Web Docs | Flexbox/Grid, `position: sticky`, `box-sizing`, `@media print`. |
@@ -154,6 +160,25 @@ os checkboxes das fases F1–F5 e o "Critério de pronto" no `PLANO.md`, e regis
 aqui esta rodada. A tag `v1.0.0` (T7.4) segue **pendente**: `git tag` está vazio
 e criar tag é decisão do responsável, não foi feito automaticamente.
 
+### Portfólio digital individual — Fase 13 (16/12/2026)
+
+| Commit | Arquivos | Alteração | Verificação |
+|---|---|---|---|
+| `c4ddf5a` | `PRODUCT.md`, `PLANO.md` | Registro da mudança de escopo: portfólio separado, individual e estático, com o AgendaSalão como único case study. | Leitura do §6 sem alterar F1–F5; Fase 13 criada no `PLANO.md`. |
+| `392a49c` | `portfolio/index.html`, `css/estilo.css`, `js/app.js`, `assets/*.svg`, `PLANO.md` | Página com seis seções, menu responsivo, identidade própria e sem dependências externas. | Seis seções e cinco arquivos com HTTP 200 em `/portfolio/`; sem CDN; `node --check` OK. |
+| `acdc989` | `portfolio/figma-kit/*`, `PLANO.md` | Seis frames SVG, duas capturas e guia de importação com 12 interações, tokens e componentes para o Figma. | XML válido nos seis SVGs; PNGs de 1440x5600 e 1440x3000; roteiro com fluxo Início → Projetos → Formação → Contato → Início. |
+
+A entrega mantém o padrão adotado desde o início: **escopo registrado antes do
+código, uma tarefa por vez, verificação escrita e commit pequeno**. O portfólio
+não substitui nem modifica o sistema; ele apenas apresenta o trabalho. Como a
+1ª entrega pede protótipo no Figma e não havia arquivo `.fig`, o kit foi
+preparado para importação com conta gratuita — o arquivo final é montado pelo
+próprio responsável, juntamente com o link de apresentação.
+
+O commit de documentação desta fase marca T13.1–T13.4 no `PLANO.md`, adiciona
+`portfolio/README.md`, atualiza este arquivo e o `README.md` raiz, e registra
+as verificações finais de sintaxe, HTTP e limpeza do `git status`.
+
 ### Entregas anteriores (resumo)
 
 | Período | Commits | Entrega |
@@ -177,6 +202,9 @@ e criar tag é decisão do responsável, não foi feito automaticamente.
   `sql/schema.sql`, `sql/seed.sql`, `sql/migracao_v2.sql`.
 - **Documentação:** `README.md`, `PRODUCT.md`, `PLANO.md`, `AGENTS.md`,
   `NAVEGACAO.md`, `DESIGN.md`, `MODELO.md`, `DOCUMENTACAO.md`.
+- **Portfólio (entrega adicional):** `portfolio/index.html`, `portfolio/css/`,
+  `portfolio/js/`, `portfolio/assets/`, `portfolio/README.md` e
+  `portfolio/figma-kit/` com frames, capturas e roteiro de cliques.
 
 ---
 
@@ -197,6 +225,7 @@ de arquivo/camada** e executado em sequência, uma tarefa do `PLANO.md` por vez.
 | Apresentação | `includes/header.php`, `includes/footer.php`, `assets/css/estilo.css`, `assets/js/app.js`, `index.php` | Layout comum, timeline, responsividade, impressão e prévia pública. |
 | Banco | `sql/*.sql` | Schema, seed de demonstração e migração não destrutiva. |
 | Verificação e registro | `PLANO.md`, `DOCUMENTACAO.md`, histórico do Git | Checkboxes, lint, testes manuais e commits pequenos em português. |
+| Portfólio (Fase 13) | `portfolio/` | Site estático individual, kit para o Figma e instruções de publicação; sem alterar o MVP. |
 
 ### Fluxo de trabalho por tarefa
 
@@ -225,6 +254,8 @@ de arquivo/camada** e executado em sequência, uma tarefa do `PLANO.md` por vez.
        + 4 correções finais: titular, blocos curtos, PDF e escala da grade
        + Fase 12: data dinâmica, retorno ao horário, logout POST, valor com
          milhar, limpeza de código morto e limites no cadastro
+16/12  Fase 13: portfólio individual em portfolio/ (HTML/CSS/JS puro)
+       + kit SVG/PNG e roteiro para importar o protótipo no Figma
 ```
 
 As mudanças de escopo seguiram sempre o mesmo padrão: **registrar em
@@ -232,12 +263,15 @@ As mudanças de escopo seguiram sempre o mesmo padrão: **registrar em
 conflito foi relaxada para "fazer o código passar": a comparação inclusiva
 (intervalos que encostam) permanece intacta, conforme `AGENTS.md` §7.
 
-O projeto hoje atende F1–F5 e as fases 8–12 do `PLANO.md`, com persistência em
-MySQL e acesso do cliente. Todos os checkboxes das tarefas implementadas e do
-"Critério de pronto" estão marcados; a única pendência registrada é a tag
-`v1.0.0` (T7.4). Os itens da lista "funcionalidades futuras" de `PRODUCT.md`
-(CRUD de profissionais, notificações, relatórios, perfis reais, multi-unidade
-etc.) continuam fora do escopo.
+O projeto hoje atende F1–F5 e as fases 8–13 do `PLANO.md`, com persistência em
+MySQL, acesso do cliente e a entrega adicional do portfólio. Todos os
+checkboxes das tarefas implementadas e do "Critério de pronto" estão marcados,
+exceto a tag `v1.0.0` (T7.4), que depende de decisão do responsável. Antes de
+publicar o portfólio, falta substituir o e-mail de exemplo e adicionar o
+LinkedIn em `portfolio/index.html` e no frame `06-contato.svg`. Os itens da
+lista "funcionalidades futuras" de `PRODUCT.md` (CRUD de profissionais,
+notificações, relatórios, perfis reais, multi-unidade etc.) continuam fora do
+escopo.
 
 ---
 
