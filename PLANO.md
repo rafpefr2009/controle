@@ -617,9 +617,12 @@ controle/
   - **Verificar:** 08:00 = 120 px, 14:00 = 840 px; almoço 600–840 px; HTML das
     duas agendas mantém as mesmas posições; `php -l` sem erros.
 
-- [ ] **T11.5 — Documentar o processo de desenvolvimento**
-  - `DOCUMENTACAO.md`: planejamento, referências, decisões, alterações,
-    divisão de tarefas e evolução do projeto.
+- [x] **T11.5 — Documentar o processo de desenvolvimento**
+  - `DOCUMENTACAO.md`: etapas de planejamento, referências utilizadas,
+    decisões de design, alterações realizadas (com os 4 commits finais),
+    divisão de tarefas por camada e evolução do projeto.
+  - **Verificar:** documento revisado com fatos do `git log` e dos arquivos
+    atuais; `git status` sem alterações pendentes após o commit.
 
 ---
 
